@@ -9,6 +9,15 @@ const en: Translations = {
     signOut: 'Sign out',
     signedInAs: 'Signed in as',
   },
+  onboarding: {
+    title: 'Complete your profile',
+  },
+  customer: {
+    title: 'Customer area',
+  },
+  barber: {
+    title: 'Barber area',
+  },
   language: {
     label: 'Language',
     it: 'Italiano',

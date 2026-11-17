@@ -7,6 +7,15 @@ const it = {
     signOut: 'Esci',
     signedInAs: 'Accesso effettuato come',
   },
+  onboarding: {
+    title: 'Completa il profilo',
+  },
+  customer: {
+    title: 'Area cliente',
+  },
+  barber: {
+    title: 'Area barbiere',
+  },
   language: {
     label: 'Lingua',
     it: 'Italiano',
