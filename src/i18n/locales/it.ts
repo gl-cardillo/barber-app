@@ -3,7 +3,10 @@ const it = {
     name: 'Barber App',
   },
   auth: {
+    tagline: 'Prenota il tuo taglio in pochi secondi.',
     signInWithGoogle: 'Accedi con Google',
+    redirecting: 'Reindirizzamento…',
+    phoneNote: 'Dopo l’accesso ti chiederemo un numero di telefono, così il barbiere può contattarti.',
     signOut: 'Esci',
     signedInAs: 'Accesso effettuato come',
   },

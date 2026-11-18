@@ -5,7 +5,10 @@ const en: Translations = {
     name: 'Barber App',
   },
   auth: {
+    tagline: 'Book your haircut in seconds.',
     signInWithGoogle: 'Sign in with Google',
+    redirecting: 'Redirecting…',
+    phoneNote: 'After signing in we’ll ask for a phone number so the barber can reach you.',
     signOut: 'Sign out',
     signedInAs: 'Signed in as',
   },
