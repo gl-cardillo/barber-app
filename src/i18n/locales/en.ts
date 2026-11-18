@@ -14,6 +14,14 @@ const en: Translations = {
   },
   onboarding: {
     title: 'Complete your profile',
+    subtitle: 'We just need your name and a phone number.',
+    nameLabel: 'Full name',
+    nameInvalid: 'Please enter your name.',
+    phoneLabel: 'Phone number',
+    phoneHint: 'We only use it to contact you about your bookings.',
+    phoneInvalid: 'Please enter a valid phone number.',
+    submit: 'Continue',
+    saving: 'Saving…',
   },
   customer: {
     title: 'Customer area',

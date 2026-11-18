@@ -12,6 +12,14 @@ const it = {
   },
   onboarding: {
     title: 'Completa il profilo',
+    subtitle: 'Ci serve solo il tuo nome e un numero di telefono.',
+    nameLabel: 'Nome e cognome',
+    nameInvalid: 'Inserisci il tuo nome.',
+    phoneLabel: 'Numero di telefono',
+    phoneHint: 'Lo usiamo solo per contattarti riguardo alle prenotazioni.',
+    phoneInvalid: 'Inserisci un numero di telefono valido.',
+    submit: 'Continua',
+    saving: 'Salvataggio…',
   },
   customer: {
     title: 'Area cliente',
