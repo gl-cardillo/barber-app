@@ -1,32 +1,18 @@
-import { useEffect, useState } from 'react'
-import type { Session } from '@supabase/supabase-js'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
+import { useSession, useSignOut } from '../shared/auth'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
 
 export function LoginPage() {
   const { t } = useTranslation()
-  const [session, setSession] = useState<Session | null>(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session)
-      setLoading(false)
-    })
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-    })
-    return () => data.subscription.unsubscribe()
-  }, [])
+  const { session, loading } = useSession()
+  const signOut = useSignOut()
 
   const signIn = () =>
     supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: window.location.origin },
     })
-
-  const signOut = () => supabase.auth.signOut()
 
   if (loading) return null
 
