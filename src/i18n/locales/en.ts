@@ -10,7 +10,6 @@ const en: Translations = {
     redirecting: 'Redirecting…',
     phoneNote: 'After signing in we’ll ask for a phone number so the barber can reach you.',
     signOut: 'Sign out',
-    signedInAs: 'Signed in as',
   },
   onboarding: {
     title: 'Complete your profile',

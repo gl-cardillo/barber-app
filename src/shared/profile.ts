@@ -6,7 +6,9 @@ import { useSupabase } from './supabase'
 export type Profile = Tables<'profiles'>
 export type ProfileUpdate = Pick<TablesUpdate<'profiles'>, 'full_name' | 'phone'>
 
-export const profileKey = (userId: string | undefined) => ['profile', userId] as const
+export const isProfileComplete = (profile: Profile) => !!profile.phone?.trim()
+
+export const profileKey =(userId: string | undefined) => ['profile', userId] as const
 
 export function useProfile() {
   const supabase = useSupabase()

@@ -1,17 +1,14 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useSession } from '../shared/auth'
 import { useProfile, useUpdateProfile, type Profile } from '../shared/profile'
 import { normalizePhone } from '../shared/phone'
+import { homePath } from '../routes/paths'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
 
 export function OnboardingPage() {
-  const { session, loading } = useSession()
   const profile = useProfile()
 
-  if (loading) return null
-  if (!session) return <Navigate to="/login" replace />
   if (!profile.data) return null
 
   return <OnboardingForm profile={profile.data} />
@@ -36,7 +33,7 @@ function OnboardingForm({ profile }: { profile: Profile }) {
 
     updateProfile.mutate(
       { full_name: name, phone: normalizedPhone },
-      { onSuccess: (saved) => navigate(saved.role === 'barber' ? '/barber' : '/app', { replace: true }) },
+      { onSuccess: (saved) => navigate(homePath(saved.role), { replace: true }) },
     )
   }
 

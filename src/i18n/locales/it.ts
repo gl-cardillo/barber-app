@@ -8,7 +8,6 @@ const it = {
     redirecting: 'Reindirizzamento…',
     phoneNote: 'Dopo l’accesso ti chiederemo un numero di telefono, così il barbiere può contattarti.',
     signOut: 'Esci',
-    signedInAs: 'Accesso effettuato come',
   },
   onboarding: {
     title: 'Completa il profilo',
