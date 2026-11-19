@@ -3,22 +3,23 @@ import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import { GoogleIcon } from '../components/GoogleIcon'
+import { ErrorMessage } from '../components/ErrorMessage'
 
 export function LoginPage() {
   const { t } = useTranslation()
   const [redirecting, setRedirecting] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [error, setError] = useState<unknown>(null)
 
   const signIn = async () => {
-    setFailed(false)
+    setError(null)
     setRedirecting(true)
-    const { error } = await supabase.auth.signInWithOAuth({
+    const result = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: window.location.origin },
     })
-    if (error) {
+    if (result.error) {
       setRedirecting(false)
-      setFailed(true)
+      setError(result.error)
     }
   }
 
@@ -44,11 +45,7 @@ export function LoginPage() {
             <GoogleIcon className="size-5" />
             {redirecting ? t('auth.redirecting') : t('auth.signInWithGoogle')}
           </button>
-          {failed && (
-            <p role="alert" className="text-center text-sm text-red-700">
-              {t('errors.generic')}
-            </p>
-          )}
+          {error !== null && <ErrorMessage error={error} className="text-center" />}
           <p className="text-center text-sm text-neutral-500">{t('auth.phoneNote')}</p>
         </div>
       </div>

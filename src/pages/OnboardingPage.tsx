@@ -5,6 +5,7 @@ import { useProfile, useUpdateProfile, type Profile } from '../shared/profile'
 import { normalizePhone } from '../shared/phone'
 import { homePath } from '../routes/paths'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
+import { ErrorMessage } from '../components/ErrorMessage'
 
 export function OnboardingPage() {
   const profile = useProfile()
@@ -91,11 +92,7 @@ function OnboardingForm({ profile }: { profile: Profile }) {
             </span>
           </label>
 
-          {updateProfile.isError && (
-            <p role="alert" className="text-sm text-red-700">
-              {t('errors.generic')}
-            </p>
-          )}
+          {updateProfile.isError && <ErrorMessage error={updateProfile.error} />}
 
           <button
             type="submit"

@@ -1,8 +1,8 @@
 import { Navigate, Outlet } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
 import { useSession } from '../shared/auth'
 import { isProfileComplete, useProfile } from '../shared/profile'
 import type { Enums } from '../shared/database.types'
+import { ErrorMessage } from '../components/ErrorMessage'
 import { homePath } from './paths'
 
 export function PublicOnly() {
@@ -18,12 +18,9 @@ export function RequireSession() {
 }
 
 export function RequireOnboarded() {
-  const { t } = useTranslation()
   const profile = useProfile()
 
-  if (profile.isError) {
-    return <p role="alert" className="p-4 text-center text-red-700">{t('errors.generic')}</p>
-  }
+  if (profile.isError) return <ErrorMessage error={profile.error} className="p-4 text-center" />
   if (!profile.data) return null
   return isProfileComplete(profile.data) ? <Outlet /> : <Navigate to="/onboarding" replace />
 }
