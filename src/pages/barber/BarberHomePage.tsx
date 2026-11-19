@@ -3,9 +3,5 @@ import { useTranslation } from 'react-i18next'
 export function BarberHomePage() {
   const { t } = useTranslation()
 
-  return (
-    <main className="min-h-screen bg-neutral-100 p-4">
-      <h1 className="text-2xl font-semibold">{t('barber.title')}</h1>
-    </main>
-  )
+  return <h1 className="text-2xl font-semibold text-neutral-900">{t('barber.title')}</h1>
 }

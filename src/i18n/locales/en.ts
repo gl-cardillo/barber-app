@@ -28,6 +28,10 @@ const en: Translations = {
   barber: {
     title: 'Barber area',
   },
+  roles: {
+    customer: 'Customer',
+    barber: 'Barber',
+  },
   language: {
     label: 'Language',
     it: 'Italiano',

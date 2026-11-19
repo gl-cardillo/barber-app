@@ -1,5 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { PublicOnly, RequireOnboarded, RequireRole, RequireSession, RoleRedirect } from './routes/guards'
+import { CustomerLayout } from './layouts/CustomerLayout'
+import { BarberLayout } from './layouts/BarberLayout'
 import { LoginPage } from './pages/LoginPage'
 import { OnboardingPage } from './pages/OnboardingPage'
 import { CustomerHomePage } from './pages/customer/CustomerHomePage'
@@ -20,11 +22,21 @@ export const router = createBrowserRouter([
           { path: '/', element: <RoleRedirect /> },
           {
             element: <RequireRole role="customer" />,
-            children: [{ path: '/app', element: <CustomerHomePage /> }],
+            children: [
+              {
+                element: <CustomerLayout />,
+                children: [{ path: '/app', element: <CustomerHomePage /> }],
+              },
+            ],
           },
           {
             element: <RequireRole role="barber" />,
-            children: [{ path: '/barber', element: <BarberHomePage /> }],
+            children: [
+              {
+                element: <BarberLayout />,
+                children: [{ path: '/barber', element: <BarberHomePage /> }],
+              },
+            ],
           },
         ],
       },

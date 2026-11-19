@@ -26,6 +26,10 @@ const it = {
   barber: {
     title: 'Area barbiere',
   },
+  roles: {
+    customer: 'Cliente',
+    barber: 'Barbiere',
+  },
   language: {
     label: 'Lingua',
     it: 'Italiano',
