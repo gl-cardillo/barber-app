@@ -44,6 +44,9 @@ const it = {
     BOOKING_NOT_FOUND: 'Prenotazione non trovata.',
     BOOKING_NOT_ACTIVE: 'Questa prenotazione non è più attiva.',
     TOO_LATE_TO_CHANGE: 'È troppo tardi per modificare questa prenotazione.',
+    NOT_AUTHORIZED: 'Non hai i permessi per questa operazione.',
+    GUEST_NAME_REQUIRED: 'Inserisci il nome del cliente.',
+    BOOKING_NOT_STARTED: 'Questo appuntamento non è ancora iniziato.',
     generic: 'Qualcosa è andato storto. Riprova.',
   },
 }

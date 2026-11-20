@@ -7,6 +7,9 @@ export const ERROR_CODES = [
   'BOOKING_NOT_FOUND',
   'BOOKING_NOT_ACTIVE',
   'TOO_LATE_TO_CHANGE',
+  'NOT_AUTHORIZED',
+  'GUEST_NAME_REQUIRED',
+  'BOOKING_NOT_STARTED',
 ] as const
 
 export type ErrorCode = (typeof ERROR_CODES)[number] | 'generic'

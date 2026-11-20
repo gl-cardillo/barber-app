@@ -218,6 +218,33 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      barber_cancel_booking: {
+        Args: { p_booking_id: string; p_reason?: string }
+        Returns: Database["public"]["Tables"]["bookings"]["Row"]
+      }
+      barber_create_booking: {
+        Args: {
+          p_customer_id?: string
+          p_guest_name?: string
+          p_guest_phone?: string
+          p_notes?: string
+          p_service_id: string
+          p_starts_at: string
+        }
+        Returns: Database["public"]["Tables"]["bookings"]["Row"]
+      }
+      barber_move_booking: {
+        Args: {
+          p_booking_id: string
+          p_new_starts_at: string
+          p_service_id?: string
+        }
+        Returns: Database["public"]["Tables"]["bookings"]["Row"]
+      }
+      barber_set_no_show: {
+        Args: { p_booking_id: string; p_no_show: boolean }
+        Returns: Database["public"]["Tables"]["bookings"]["Row"]
+      }
       book_slot: {
         Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
         Returns: Database["public"]["Tables"]["bookings"]["Row"]

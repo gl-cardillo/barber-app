@@ -46,6 +46,9 @@ const en: Translations = {
     BOOKING_NOT_FOUND: 'Booking not found.',
     BOOKING_NOT_ACTIVE: 'This booking is no longer active.',
     TOO_LATE_TO_CHANGE: 'It is too late to change this booking.',
+    NOT_AUTHORIZED: 'You are not allowed to do this.',
+    GUEST_NAME_REQUIRED: 'Please enter the customer’s name.',
+    BOOKING_NOT_STARTED: 'This appointment has not started yet.',
     generic: 'Something went wrong. Please try again.',
   },
 }
