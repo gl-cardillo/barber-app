@@ -11,6 +11,9 @@ export type Database = {
     Tables: {
       bookings: {
         Row: {
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: Database["public"]["Enums"]["user_role"] | null
           created_at: string
           customer_id: string | null
           ends_at: string
@@ -18,10 +21,14 @@ export type Database = {
           guest_phone: string | null
           id: string
           notes: string | null
+          service_id: string | null
           starts_at: string
           status: Database["public"]["Enums"]["booking_status"]
         }
         Insert: {
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: Database["public"]["Enums"]["user_role"] | null
           created_at?: string
           customer_id?: string | null
           ends_at: string
@@ -29,10 +36,14 @@ export type Database = {
           guest_phone?: string | null
           id?: string
           notes?: string | null
+          service_id?: string | null
           starts_at: string
           status?: Database["public"]["Enums"]["booking_status"]
         }
         Update: {
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: Database["public"]["Enums"]["user_role"] | null
           created_at?: string
           customer_id?: string | null
           ends_at?: string
@@ -40,6 +51,7 @@ export type Database = {
           guest_phone?: string | null
           id?: string
           notes?: string | null
+          service_id?: string | null
           starts_at?: string
           status?: Database["public"]["Enums"]["booking_status"]
         }
@@ -49,6 +61,13 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
             referencedColumns: ["id"]
           },
         ]
@@ -120,6 +139,9 @@ export type Database = {
           id: boolean
           max_upcoming_per_customer: number
           min_notice_minutes: number
+          shop_address: string | null
+          shop_name: string
+          shop_phone: string | null
           slot_minutes: number
           timezone: string
         }
@@ -129,6 +151,9 @@ export type Database = {
           id?: boolean
           max_upcoming_per_customer?: number
           min_notice_minutes?: number
+          shop_address?: string | null
+          shop_name?: string
+          shop_phone?: string | null
           slot_minutes?: number
           timezone?: string
         }
@@ -138,6 +163,9 @@ export type Database = {
           id?: boolean
           max_upcoming_per_customer?: number
           min_notice_minutes?: number
+          shop_address?: string | null
+          shop_name?: string
+          shop_phone?: string | null
           slot_minutes?: number
           timezone?: string
         }
