@@ -21,7 +21,7 @@ export type Database = {
           guest_phone: string | null
           id: string
           notes: string | null
-          service_id: string | null
+          service_id: string
           starts_at: string
           status: Database["public"]["Enums"]["booking_status"]
         }
@@ -36,7 +36,7 @@ export type Database = {
           guest_phone?: string | null
           id?: string
           notes?: string | null
-          service_id?: string | null
+          service_id: string
           starts_at: string
           status?: Database["public"]["Enums"]["booking_status"]
         }
@@ -51,7 +51,7 @@ export type Database = {
           guest_phone?: string | null
           id?: string
           notes?: string | null
-          service_id?: string | null
+          service_id?: string
           starts_at?: string
           status?: Database["public"]["Enums"]["booking_status"]
         }
@@ -142,7 +142,7 @@ export type Database = {
           shop_address: string | null
           shop_name: string
           shop_phone: string | null
-          slot_minutes: number
+          slot_step_minutes: number
           timezone: string
         }
         Insert: {
@@ -154,7 +154,7 @@ export type Database = {
           shop_address?: string | null
           shop_name?: string
           shop_phone?: string | null
-          slot_minutes?: number
+          slot_step_minutes?: number
           timezone?: string
         }
         Update: {
@@ -166,7 +166,7 @@ export type Database = {
           shop_address?: string | null
           shop_name?: string
           shop_phone?: string | null
-          slot_minutes?: number
+          slot_step_minutes?: number
           timezone?: string
         }
         Relationships: []
@@ -219,15 +219,27 @@ export type Database = {
     }
     Functions: {
       book_slot: {
-        Args: { p_notes?: string; p_starts_at: string }
+        Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
         Returns: Database["public"]["Tables"]["bookings"]["Row"]
       }
       cancel_booking: {
         Args: { p_booking_id: string }
         Returns: Database["public"]["Tables"]["bookings"]["Row"]
       }
+      compute_slots: {
+        Args: {
+          p_exclude_booking?: string
+          p_from: string
+          p_service_id: string
+          p_to: string
+        }
+        Returns: {
+          slot_end: string
+          slot_start: string
+        }[]
+      }
       get_available_slots: {
-        Args: { p_date: string }
+        Args: { p_from: string; p_service_id: string; p_to: string }
         Returns: {
           slot_end: string
           slot_start: string

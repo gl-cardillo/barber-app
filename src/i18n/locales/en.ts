@@ -40,6 +40,7 @@ const en: Translations = {
   errors: {
     NOT_AUTHENTICATED: 'You need to sign in to continue.',
     PHONE_REQUIRED: 'Please add your phone number before booking.',
+    SERVICE_UNAVAILABLE: 'This service is no longer available.',
     SLOT_UNAVAILABLE: 'This time is no longer available. Please pick another.',
     TOO_MANY_BOOKINGS: 'You already have the maximum number of upcoming bookings.',
     BOOKING_NOT_FOUND: 'Booking not found.',

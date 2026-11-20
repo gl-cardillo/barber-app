@@ -38,6 +38,7 @@ const it = {
   errors: {
     NOT_AUTHENTICATED: 'Devi accedere per continuare.',
     PHONE_REQUIRED: 'Aggiungi il tuo numero di telefono prima di prenotare.',
+    SERVICE_UNAVAILABLE: 'Questo servizio non è più disponibile.',
     SLOT_UNAVAILABLE: 'Questo orario non è più disponibile. Scegline un altro.',
     TOO_MANY_BOOKINGS: 'Hai già il numero massimo di prenotazioni attive.',
     BOOKING_NOT_FOUND: 'Prenotazione non trovata.',
