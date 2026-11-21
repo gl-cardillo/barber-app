@@ -24,6 +24,15 @@ const en: Translations = {
   },
   customer: {
     title: 'Customer area',
+    book: 'Book an appointment',
+  },
+  booking: {
+    back: 'Back',
+    step: 'Step {{step}} of {{total}}',
+    chooseService: 'Choose a service',
+    noServices: 'There are no bookable services right now.',
+    minutes: '{{count}} min',
+    payInShop: 'You pay in the shop.',
   },
   barber: {
     title: 'Barber area',

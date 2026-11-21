@@ -22,6 +22,15 @@ const it = {
   },
   customer: {
     title: 'Area cliente',
+    book: 'Prenota un appuntamento',
+  },
+  booking: {
+    back: 'Indietro',
+    step: 'Passo {{step}} di {{total}}',
+    chooseService: 'Scegli il servizio',
+    noServices: 'Al momento non ci sono servizi prenotabili.',
+    minutes: '{{count}} min',
+    payInShop: 'Il pagamento si effettua in negozio.',
   },
   barber: {
     title: 'Area barbiere',

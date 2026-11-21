@@ -5,6 +5,7 @@ import { BarberLayout } from './layouts/BarberLayout'
 import { LoginPage } from './pages/LoginPage'
 import { OnboardingPage } from './pages/OnboardingPage'
 import { CustomerHomePage } from './pages/customer/CustomerHomePage'
+import { ChooseServicePage } from './pages/customer/ChooseServicePage'
 import { BarberHomePage } from './pages/barber/BarberHomePage'
 
 export const router = createBrowserRouter([
@@ -25,7 +26,10 @@ export const router = createBrowserRouter([
             children: [
               {
                 element: <CustomerLayout />,
-                children: [{ path: '/app', element: <CustomerHomePage /> }],
+                children: [
+                  { path: '/app', element: <CustomerHomePage /> },
+                  { path: '/app/book', element: <ChooseServicePage /> },
+                ],
               },
             ],
           },
