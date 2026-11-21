@@ -1,5 +1,6 @@
 import { format, type Locale } from 'date-fns'
-import { enUS, it } from 'date-fns/locale'
+import { it } from 'date-fns/locale/it'
+import { enUS } from 'date-fns/locale/en-US'
 import { tz } from '@date-fns/tz'
 
 export const dateLocales: Record<string, Locale> = { it, en: enUS }

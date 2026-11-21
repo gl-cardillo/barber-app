@@ -33,6 +33,13 @@ const en: Translations = {
     noServices: 'There are no bookable services right now.',
     minutes: '{{count}} min',
     payInShop: 'You pay in the shop.',
+    chooseSlot: 'Choose a day and time',
+    day: 'Day',
+    morning: 'Morning',
+    afternoon: 'Afternoon',
+    noSlotsThatDay: 'No free times on this day.',
+    noSlotsInWindow_one: 'No free times in the next day.',
+    noSlotsInWindow_other: 'No free times in the next {{count}} days.',
   },
   barber: {
     title: 'Barber area',

@@ -31,6 +31,13 @@ const it = {
     noServices: 'Al momento non ci sono servizi prenotabili.',
     minutes: '{{count}} min',
     payInShop: 'Il pagamento si effettua in negozio.',
+    chooseSlot: 'Scegli giorno e ora',
+    day: 'Giorno',
+    morning: 'Mattina',
+    afternoon: 'Pomeriggio',
+    noSlotsThatDay: 'Nessun orario libero in questo giorno.',
+    noSlotsInWindow_one: 'Nessun orario libero nel prossimo giorno.',
+    noSlotsInWindow_other: 'Nessun orario libero nei prossimi {{count}} giorni.',
   },
   barber: {
     title: 'Area barbiere',
