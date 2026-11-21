@@ -1,0 +1,35 @@
+import { format, type Locale } from 'date-fns'
+import { enUS, it } from 'date-fns/locale'
+import { tz } from '@date-fns/tz'
+
+export const dateLocales: Record<string, Locale> = { it, en: enUS }
+
+export const dateLocale = (language: string | undefined) => dateLocales[language ?? ''] ?? it
+
+export type DayKey = string
+
+export const dayKeyOf = (iso: string | Date, timeZone: string): DayKey =>
+  format(new Date(iso), 'yyyy-MM-dd', { in: tz(timeZone) })
+
+export const todayKey = (timeZone: string): DayKey => dayKeyOf(new Date(), timeZone)
+
+export function addDaysToKey(key: DayKey, days: number): DayKey {
+  const date = new Date(`${key}T12:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
+export function dayKeysBetween(from: DayKey, to: DayKey): DayKey[] {
+  const keys: DayKey[] = []
+  for (let key = from; key <= to; key = addDaysToKey(key, 1)) keys.push(key)
+  return keys
+}
+
+export const formatTime = (iso: string, timeZone: string, locale: Locale) =>
+  format(new Date(iso), 'HH:mm', { in: tz(timeZone), locale })
+
+export const formatDayKey = (key: DayKey, pattern: string, locale: Locale) =>
+  format(new Date(`${key}T12:00:00Z`), pattern, { in: tz('UTC'), locale })
+
+export const formatDateTime = (iso: string, pattern: string, timeZone: string, locale: Locale) =>
+  format(new Date(iso), pattern, { in: tz(timeZone), locale })
