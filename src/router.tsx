@@ -7,6 +7,8 @@ import { OnboardingPage } from './pages/OnboardingPage'
 import { CustomerHomePage } from './pages/customer/CustomerHomePage'
 import { ChooseServicePage } from './pages/customer/ChooseServicePage'
 import { ChooseSlotPage } from './pages/customer/ChooseSlotPage'
+import { ConfirmBookingPage } from './pages/customer/ConfirmBookingPage'
+import { BookingSuccessPage } from './pages/customer/BookingSuccessPage'
 import { BarberHomePage } from './pages/barber/BarberHomePage'
 
 export const router = createBrowserRouter([
@@ -30,7 +32,9 @@ export const router = createBrowserRouter([
                 children: [
                   { path: '/app', element: <CustomerHomePage /> },
                   { path: '/app/book', element: <ChooseServicePage /> },
+                  { path: '/app/book/success', element: <BookingSuccessPage /> },
                   { path: '/app/book/:serviceId', element: <ChooseSlotPage /> },
+                  { path: '/app/book/:serviceId/confirm', element: <ConfirmBookingPage /> },
                 ],
               },
             ],
