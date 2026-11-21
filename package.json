@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "db:types": "npx supabase gen types typescript --remote=mpypjmkphwcbkdjtraej --schema public > src/shared/database.types.ts",
     "preview": "vite preview"
   },
   "dependencies": {
