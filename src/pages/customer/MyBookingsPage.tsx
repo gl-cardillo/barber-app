@@ -1,8 +1,9 @@
-import { Link } from 'react-router-dom'
+import { useState, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { useMyBookings, type BookingWithService } from '../../shared/bookings'
-import { displayStatus, splitBookings, type DisplayStatus } from '../../shared/bookingStatus'
-import { useShopSettings } from '../../shared/settings'
+import { useCancelBooking, useMyBookings, type BookingWithService } from '../../shared/bookings'
+import { canCustomerChange, displayStatus, splitBookings, type DisplayStatus } from '../../shared/bookingStatus'
+import { useShopSettings, type ShopSettings } from '../../shared/settings'
 import { dateLocale, formatDateTime, formatTime } from '../../shared/time'
 import { ErrorMessage } from '../../components/ErrorMessage'
 
@@ -18,6 +19,7 @@ export function MyBookingsPage() {
   const { t } = useTranslation()
   const bookings = useMyBookings()
   const settings = useShopSettings()
+  const moved = (useLocation().state as { moved?: boolean } | null)?.moved
   const error = bookings.error ?? settings.error
 
   if (error) return <ErrorMessage error={error} />
@@ -31,6 +33,12 @@ export function MyBookingsPage() {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">{t('bookings.title')}</h1>
+
+      {moved && (
+        <p role="status" className="mt-4 rounded-lg bg-green-100 px-4 py-3 text-sm font-medium text-green-800">
+          {t('bookings.moved')}
+        </p>
+      )}
 
       <section className="mt-6">
         <h2 className="text-sm font-medium text-neutral-500">{t('bookings.upcoming')}</h2>
@@ -48,7 +56,9 @@ export function MyBookingsPage() {
           <ul className="mt-2 space-y-3">
             {upcoming.map((booking) => (
               <li key={booking.id}>
-                <BookingCard booking={booking} timeZone={timeZone} prominent />
+                <BookingCard booking={booking} timeZone={timeZone} prominent>
+                  <UpcomingActions booking={booking} settings={settings.data} />
+                </BookingCard>
               </li>
             ))}
           </ul>
@@ -75,10 +85,12 @@ function BookingCard({
   booking,
   timeZone,
   prominent = false,
+  children,
 }: {
   booking: BookingWithService
   timeZone: string
   prominent?: boolean
+  children?: ReactNode
 }) {
   const { t, i18n } = useTranslation()
   const locale = dateLocale(i18n.resolvedLanguage)
@@ -112,6 +124,74 @@ function BookingCard({
           {t('bookings.yourNote')}: {booking.notes}
         </p>
       )}
+      {children}
     </article>
+  )
+}
+
+function UpcomingActions({ booking, settings }: { booking: BookingWithService; settings: ShopSettings }) {
+  const { t } = useTranslation()
+  const cancelBooking = useCancelBooking()
+  const [confirming, setConfirming] = useState(false)
+
+  if (!canCustomerChange(booking, settings.cancel_notice_minutes)) {
+    return (
+      <div className="mt-4 border-t border-neutral-100 pt-3">
+        <p className="text-sm text-neutral-600">{t('bookings.tooLateToChange')}</p>
+        {settings.shop_phone && (
+          <a
+            href={`tel:${settings.shop_phone}`}
+            className="mt-3 block w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-center font-medium text-neutral-900 hover:bg-neutral-50"
+          >
+            {t('bookings.callShop')}
+          </a>
+        )}
+      </div>
+    )
+  }
+
+  if (confirming) {
+    return (
+      <div className="mt-4 border-t border-neutral-100 pt-3">
+        <p className="text-sm font-medium text-neutral-900">{t('bookings.cancelConfirm')}</p>
+        {cancelBooking.isError && <ErrorMessage error={cancelBooking.error} className="mt-2" />}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => setConfirming(false)}
+            disabled={cancelBooking.isPending}
+            className="rounded-lg border border-neutral-300 px-4 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50 disabled:opacity-60"
+          >
+            {t('bookings.keep')}
+          </button>
+          <button
+            type="button"
+            onClick={() => cancelBooking.mutate(booking.id)}
+            disabled={cancelBooking.isPending}
+            className="rounded-lg bg-red-700 px-4 py-2.5 font-medium text-white hover:bg-red-800 disabled:opacity-60"
+          >
+            {cancelBooking.isPending ? t('bookings.cancelling') : t('bookings.cancelYes')}
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="mt-4 grid grid-cols-2 gap-2 border-t border-neutral-100 pt-3">
+      <Link
+        to={`/app/bookings/${booking.id}/reschedule`}
+        className="rounded-lg border border-neutral-300 px-4 py-2.5 text-center font-medium text-neutral-900 hover:bg-neutral-50"
+      >
+        {t('bookings.changeTime')}
+      </Link>
+      <button
+        type="button"
+        onClick={() => setConfirming(true)}
+        className="rounded-lg border border-neutral-300 px-4 py-2.5 font-medium text-red-700 hover:bg-red-50"
+      >
+        {t('bookings.cancel')}
+      </button>
+    </div>
   )
 }

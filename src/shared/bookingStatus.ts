@@ -15,6 +15,9 @@ export function displayStatus(booking: Booking, now = Date.now()): DisplayStatus
   }
 }
 
+export const canCustomerChange = (booking: Booking, cancelNoticeMinutes: number, now = Date.now()) =>
+  booking.status === 'booked' && Date.parse(booking.starts_at) - cancelNoticeMinutes * 60_000 > now
+
 export function splitBookings<T extends Booking>(bookings: T[], now = Date.now()) {
   const upcoming = bookings
     .filter((booking) => displayStatus(booking, now) === 'upcoming')
