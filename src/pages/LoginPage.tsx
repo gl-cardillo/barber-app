@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
+import { useShopSettings } from '../shared/settings'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import { GoogleIcon } from '../components/GoogleIcon'
 import { ErrorMessage } from '../components/ErrorMessage'
 
 export function LoginPage() {
   const { t } = useTranslation()
+  const shopName = useShopSettings().data?.shop_name ?? t('app.name')
   const [redirecting, setRedirecting] = useState(false)
   const [error, setError] = useState<unknown>(null)
 
@@ -31,7 +33,7 @@ export function LoginPage() {
 
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">{t('app.name')}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">{shopName}</h1>
           <p className="mt-2 text-neutral-600">{t('auth.tagline')}</p>
         </div>
 

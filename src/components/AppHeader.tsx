@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSignOut } from '../shared/auth'
+import { useShopSettings } from '../shared/settings'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
 export function AppHeader({ badge, maxWidth }: { badge?: string; maxWidth: string }) {
   const { t } = useTranslation()
+  const shopName = useShopSettings().data?.shop_name ?? t('app.name')
   const signOut = useSignOut()
   const [signingOut, setSigningOut] = useState(false)
 
@@ -21,7 +23,7 @@ export function AppHeader({ badge, maxWidth }: { badge?: string; maxWidth: strin
     <header className="border-b border-neutral-200 bg-white">
       <div className={`mx-auto flex h-14 items-center justify-between gap-3 px-4 ${maxWidth}`}>
         <div className="flex min-w-0 items-center gap-2">
-          <span className="truncate text-lg font-semibold tracking-tight text-neutral-900">{t('app.name')}</span>
+          <span className="truncate text-lg font-semibold tracking-tight text-neutral-900">{shopName}</span>
           {badge && (
             <span className="shrink-0 rounded-md bg-neutral-900 px-2 py-0.5 text-xs font-medium text-white">
               {badge}

@@ -83,6 +83,14 @@ const en: Translations = {
       cancelled_by_barber: 'Cancelled by the shop',
     },
   },
+  home: {
+    greeting: 'Hi {{name}}!',
+    greetingNoName: 'Hi!',
+    nextAppointment: 'Your next appointment',
+    noAppointment: 'You have no upcoming appointments.',
+    manage: 'Manage',
+    directions: 'Directions',
+  },
   nav: {
     book: 'Book',
     myBookings: 'My appointments',

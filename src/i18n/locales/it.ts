@@ -81,6 +81,14 @@ const it = {
       cancelled_by_barber: 'Annullata dal negozio',
     },
   },
+  home: {
+    greeting: 'Ciao {{name}}!',
+    greetingNoName: 'Ciao!',
+    nextAppointment: 'Il tuo prossimo appuntamento',
+    noAppointment: 'Non hai appuntamenti in programma.',
+    manage: 'Gestisci',
+    directions: 'Indicazioni',
+  },
   nav: {
     book: 'Prenota',
     myBookings: 'Le mie prenotazioni',
