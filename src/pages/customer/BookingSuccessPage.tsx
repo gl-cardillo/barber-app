@@ -33,11 +33,11 @@ export function BookingSuccessPage() {
       />
 
       <Link
-        to="/app"
+        to="/app/bookings"
         replace
         className="mt-6 block w-full rounded-lg bg-neutral-900 px-4 py-3 text-center font-medium text-white hover:bg-neutral-700"
       >
-        {t('booking.done')}
+        {t('booking.seeMyBookings')}
       </Link>
     </div>
   )

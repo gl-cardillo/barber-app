@@ -50,7 +50,27 @@ const it = {
     chooseAnotherTime: 'Scegli un altro orario',
     successTitle: 'Prenotazione confermata',
     successText: 'Ti aspettiamo!',
-    done: 'Fatto',
+    seeMyBookings: 'Vedi le mie prenotazioni',
+  },
+  bookings: {
+    title: 'Le mie prenotazioni',
+    upcoming: 'In programma',
+    past: 'Passate',
+    noUpcoming: 'Non hai prenotazioni in programma.',
+    unknownService: 'Servizio non più disponibile',
+    reason: 'Motivo',
+    yourNote: 'La tua nota',
+    status: {
+      upcoming: 'Confermata',
+      completed: 'Completata',
+      no_show: 'Non presentato',
+      cancelled_by_customer: 'Annullata da te',
+      cancelled_by_barber: 'Annullata dal negozio',
+    },
+  },
+  nav: {
+    book: 'Prenota',
+    myBookings: 'Le mie prenotazioni',
   },
   barber: {
     title: 'Area barbiere',

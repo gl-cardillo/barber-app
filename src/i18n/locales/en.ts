@@ -52,7 +52,27 @@ const en: Translations = {
     chooseAnotherTime: 'Choose another time',
     successTitle: 'Booking confirmed',
     successText: 'See you soon!',
-    done: 'Done',
+    seeMyBookings: 'See my appointments',
+  },
+  bookings: {
+    title: 'My appointments',
+    upcoming: 'Upcoming',
+    past: 'Past',
+    noUpcoming: 'You have no upcoming appointments.',
+    unknownService: 'Service no longer available',
+    reason: 'Reason',
+    yourNote: 'Your note',
+    status: {
+      upcoming: 'Confirmed',
+      completed: 'Completed',
+      no_show: 'Missed',
+      cancelled_by_customer: 'Cancelled by you',
+      cancelled_by_barber: 'Cancelled by the shop',
+    },
+  },
+  nav: {
+    book: 'Book',
+    myBookings: 'My appointments',
   },
   barber: {
     title: 'Barber area',
