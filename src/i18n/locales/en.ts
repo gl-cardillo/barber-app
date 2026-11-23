@@ -95,8 +95,26 @@ const en: Translations = {
     book: 'Book',
     myBookings: 'My appointments',
   },
-  barber: {
-    title: 'Barber area',
+  agenda: {
+    title: 'Agenda',
+    today: 'Today',
+    previousDay: 'Previous day',
+    nextDay: 'Next day',
+    count_one: '{{count}} appointment',
+    count_other: '{{count}} appointments',
+    empty: 'No appointments on this day.',
+    cancelled_one: '{{count}} cancelled',
+    cancelled_other: '{{count}} cancelled',
+    unnamed: 'Unnamed customer',
+    walkIn: 'no account',
+    inProgress: 'In progress',
+    status: {
+      upcoming: 'Booked',
+      completed: 'Completed',
+      no_show: 'No-show',
+      cancelled_by_customer: 'Cancelled by customer',
+      cancelled_by_barber: 'Cancelled by you',
+    },
   },
   roles: {
     customer: 'Customer',

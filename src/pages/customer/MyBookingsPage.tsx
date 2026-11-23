@@ -2,18 +2,11 @@ import { useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useCancelBooking, useMyBookings, type BookingWithService } from '../../shared/bookings'
-import { canCustomerChange, displayStatus, splitBookings, type DisplayStatus } from '../../shared/bookingStatus'
+import { canCustomerChange, displayStatus, splitBookings } from '../../shared/bookingStatus'
 import { useShopSettings, type ShopSettings } from '../../shared/settings'
 import { dateLocale, formatDateTime, formatTime } from '../../shared/time'
 import { ErrorMessage } from '../../components/ErrorMessage'
-
-const statusStyles: Record<DisplayStatus, string> = {
-  upcoming: 'bg-green-100 text-green-800',
-  completed: 'bg-neutral-100 text-neutral-700',
-  no_show: 'bg-amber-100 text-amber-800',
-  cancelled_by_customer: 'bg-neutral-100 text-neutral-700',
-  cancelled_by_barber: 'bg-red-100 text-red-800',
-}
+import { statusStyles } from '../../components/statusStyles'
 
 export function MyBookingsPage() {
   const { t } = useTranslation()

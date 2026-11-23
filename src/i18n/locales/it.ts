@@ -93,8 +93,26 @@ const it = {
     book: 'Prenota',
     myBookings: 'Le mie prenotazioni',
   },
-  barber: {
-    title: 'Area barbiere',
+  agenda: {
+    title: 'Agenda',
+    today: 'Oggi',
+    previousDay: 'Giorno precedente',
+    nextDay: 'Giorno successivo',
+    count_one: '{{count}} appuntamento',
+    count_other: '{{count}} appuntamenti',
+    empty: 'Nessun appuntamento in questo giorno.',
+    cancelled_one: '{{count}} annullato',
+    cancelled_other: '{{count}} annullati',
+    unnamed: 'Cliente senza nome',
+    walkIn: 'senza account',
+    inProgress: 'In corso',
+    status: {
+      upcoming: 'Prenotato',
+      completed: 'Completato',
+      no_show: 'Non presentato',
+      cancelled_by_customer: 'Annullato dal cliente',
+      cancelled_by_barber: 'Annullato da te',
+    },
   },
   roles: {
     customer: 'Cliente',

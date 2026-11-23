@@ -1,7 +1,7 @@
 import { format, type Locale } from 'date-fns'
 import { it } from 'date-fns/locale/it'
 import { enUS } from 'date-fns/locale/en-US'
-import { tz } from '@date-fns/tz'
+import { TZDate, tz } from '@date-fns/tz'
 
 export const dateLocales: Record<string, Locale> = { it, en: enUS }
 
@@ -18,6 +18,14 @@ export function addDaysToKey(key: DayKey, days: number): DayKey {
   const date = new Date(`${key}T12:00:00Z`)
   date.setUTCDate(date.getUTCDate() + days)
   return date.toISOString().slice(0, 10)
+}
+
+export const isDayKey = (value: string | null): value is DayKey =>
+  !!value && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T12:00:00Z`))
+
+export function dayStartIso(key: DayKey, timeZone: string): string {
+  const [year, month, day] = key.split('-').map(Number)
+  return new Date(new TZDate(year, month - 1, day, timeZone).getTime()).toISOString()
 }
 
 export function dayKeysBetween(from: DayKey, to: DayKey): DayKey[] {
