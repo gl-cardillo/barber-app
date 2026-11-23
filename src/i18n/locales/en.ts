@@ -98,8 +98,10 @@ const en: Translations = {
   agenda: {
     title: 'Agenda',
     today: 'Today',
-    previousDay: 'Previous day',
-    nextDay: 'Next day',
+    previousWeek: 'Previous week',
+    nextWeek: 'Next week',
+    week: 'Week',
+    closed: 'Closed',
     count_one: '{{count}} appointment',
     count_other: '{{count}} appointments',
     empty: 'No appointments on this day.',

@@ -28,6 +28,11 @@ export function dayStartIso(key: DayKey, timeZone: string): string {
   return new Date(new TZDate(year, month - 1, day, timeZone).getTime()).toISOString()
 }
 
+// 0 = sunday, matching working_hours.weekday
+export const weekdayOfKey = (key: DayKey) => new Date(`${key}T12:00:00Z`).getUTCDay()
+
+export const startOfWeekKey = (key: DayKey) => addDaysToKey(key, -((weekdayOfKey(key) + 6) % 7))
+
 export function dayKeysBetween(from: DayKey, to: DayKey): DayKey[] {
   const keys: DayKey[] = []
   for (let key = from; key <= to; key = addDaysToKey(key, 1)) keys.push(key)

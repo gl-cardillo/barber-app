@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import type { Tables } from './database.types'
 import { bookingsKey, type Booking } from './bookings'
 import { useSupabase } from './supabase'
-import { addDaysToKey, dayStartIso, type DayKey } from './time'
+import { addDaysToKey, dayKeyOf, dayStartIso, type DayKey } from './time'
 
 export type AgendaBooking = Booking & {
   service: Pick<Tables<'services'>, 'name' | 'duration_minutes' | 'price_cents'> | null
@@ -33,7 +33,34 @@ export function useDayAgenda(day: DayKey, timeZone: string | undefined) {
   })
 }
 
-export const customerName = (booking: AgendaBooking) =>
+export const agendaWeekKey = (weekStart: DayKey) => [...bookingsKey, 'week', weekStart] as const
+
+export function useWeekCounts(weekStart: DayKey, timeZone: string | undefined) {
+  const supabase = useSupabase()
+
+  return useQuery({
+    queryKey: agendaWeekKey(weekStart),
+    enabled: !!timeZone,
+    queryFn: async (): Promise<Map<DayKey, number>> => {
+      const counts = new Map<DayKey, number>()
+      if (!timeZone) return counts
+      const { data, error } = await supabase
+        .from('bookings')
+        .select('starts_at')
+        .neq('status', 'cancelled')
+        .gte('starts_at', dayStartIso(weekStart, timeZone))
+        .lt('starts_at', dayStartIso(addDaysToKey(weekStart, 7), timeZone))
+      if (error) throw error
+      for (const { starts_at } of data) {
+        const day = dayKeyOf(starts_at, timeZone)
+        counts.set(day, (counts.get(day) ?? 0) + 1)
+      }
+      return counts
+    },
+  })
+}
+
+export const customerName =(booking: AgendaBooking) =>
   booking.customer?.full_name?.trim() || booking.guest_name?.trim() || null
 
 export const customerPhone = (booking: AgendaBooking) => booking.customer?.phone ?? booking.guest_phone

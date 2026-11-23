@@ -8,6 +8,7 @@ import { addDaysToKey, dateLocale, formatDayKey, formatTime, isDayKey, todayKey,
 import { ChevronIcon } from '../../components/ChevronIcon'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { statusStyles } from '../../components/statusStyles'
+import { WeekStrip } from '../../components/WeekStrip'
 
 export function BarberHomePage() {
   const { t, i18n } = useTranslation()
@@ -55,13 +56,17 @@ export function BarberHomePage() {
               {t('agenda.today')}
             </button>
           )}
-          <button type="button" onClick={() => goTo(addDaysToKey(day, -1))} className={navButton} aria-label={t('agenda.previousDay')}>
+          <button type="button" onClick={() => goTo(addDaysToKey(day, -7))} className={navButton} aria-label={t('agenda.previousWeek')}>
             <ChevronIcon direction="left" className="size-5" />
           </button>
-          <button type="button" onClick={() => goTo(addDaysToKey(day, 1))} className={navButton} aria-label={t('agenda.nextDay')}>
+          <button type="button" onClick={() => goTo(addDaysToKey(day, 7))} className={navButton} aria-label={t('agenda.nextWeek')}>
             <ChevronIcon className="size-5" />
           </button>
         </div>
+      </div>
+
+      <div className="mt-4">
+        <WeekStrip day={day} today={today} timeZone={timeZone} onSelect={goTo} />
       </div>
 
       <div className="mt-6">

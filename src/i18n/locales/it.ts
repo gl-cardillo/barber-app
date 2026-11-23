@@ -96,8 +96,10 @@ const it = {
   agenda: {
     title: 'Agenda',
     today: 'Oggi',
-    previousDay: 'Giorno precedente',
-    nextDay: 'Giorno successivo',
+    previousWeek: 'Settimana precedente',
+    nextWeek: 'Settimana successiva',
+    week: 'Settimana',
+    closed: 'Chiuso',
     count_one: '{{count}} appuntamento',
     count_other: '{{count}} appuntamenti',
     empty: 'Nessun appuntamento in questo giorno.',
