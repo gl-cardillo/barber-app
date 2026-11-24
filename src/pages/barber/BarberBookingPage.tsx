@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { customerName, customerPhone, useAgendaBooking, type AgendaBooking } from '../../shared/agenda'
 import { displayStatus } from '../../shared/bookingStatus'
@@ -11,6 +11,7 @@ import { useNow } from '../../shared/useNow'
 import { BookingStepHeader } from '../../components/BookingStepHeader'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { statusStyles } from '../../components/statusStyles'
+import { BarberBookingActions } from './BarberBookingActions'
 
 export function BarberBookingPage() {
   const { t } = useTranslation()
@@ -36,6 +37,7 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
   const inProgress = status === 'upcoming' && Date.parse(booking.starts_at) <= now
   const phone = customerPhone(booking)
   const email = booking.customer?.email
+  const moved = (useLocation().state as { moved?: boolean } | null)?.moved && booking.status === 'booked'
 
   return (
     <>
@@ -53,7 +55,15 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
         {!booking.customer_id && <span className="text-sm text-neutral-500">{t('agenda.walkIn')}</span>}
       </div>
 
+      {moved && (
+        <p role="status" className="mb-4 rounded-lg bg-green-100 px-4 py-3 text-sm font-medium text-green-800">
+          {t('bookings.moved')}
+        </p>
+      )}
+
       <div className="space-y-4">
+        <BarberBookingActions booking={booking} now={now} />
+
         <section className="rounded-xl bg-white p-4 ring-1 ring-neutral-200">
           <h2 className="text-sm font-medium text-neutral-500">{t('agenda.contact')}</h2>
           {phone ? (

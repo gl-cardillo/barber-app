@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import type { Tables } from './database.types'
-import { bookingsKey, type Booking } from './bookings'
+import { bookingsKey, useInvalidateBookings, type Booking } from './bookings'
 import { useSupabase } from './supabase'
 import { addDaysToKey, dayKeyOf, dayStartIso, type DayKey } from './time'
 
@@ -77,7 +77,59 @@ export function useWeekCounts(weekStart: DayKey, timeZone: string | undefined) {
   })
 }
 
-export const customerName =(booking: AgendaBooking) =>
+export function useBarberCancelBooking() {
+  const supabase = useSupabase()
+  const invalidate = useInvalidateBookings()
+
+  return useMutation({
+    mutationFn: async (input: { bookingId: string; reason?: string }) => {
+      const { data, error } = await supabase.rpc('barber_cancel_booking', {
+        p_booking_id: input.bookingId,
+        p_reason: input.reason,
+      })
+      if (error) throw error
+      return data
+    },
+    onSettled: invalidate,
+  })
+}
+
+export function useBarberMoveBooking() {
+  const supabase = useSupabase()
+  const invalidate = useInvalidateBookings()
+
+  return useMutation({
+    mutationFn: async (input: { bookingId: string; startsAt: string; serviceId?: string }) => {
+      const { data, error } = await supabase.rpc('barber_move_booking', {
+        p_booking_id: input.bookingId,
+        p_new_starts_at: input.startsAt,
+        p_service_id: input.serviceId,
+      })
+      if (error) throw error
+      return data
+    },
+    onSettled: invalidate,
+  })
+}
+
+export function useBarberSetNoShow() {
+  const supabase = useSupabase()
+  const invalidate = useInvalidateBookings()
+
+  return useMutation({
+    mutationFn: async (input: { bookingId: string; noShow: boolean }) => {
+      const { data, error } = await supabase.rpc('barber_set_no_show', {
+        p_booking_id: input.bookingId,
+        p_no_show: input.noShow,
+      })
+      if (error) throw error
+      return data
+    },
+    onSettled: invalidate,
+  })
+}
+
+export const customerName = (booking: AgendaBooking) =>
   booking.customer?.full_name?.trim() || booking.guest_name?.trim() || null
 
 export const customerPhone = (booking: AgendaBooking) => booking.customer?.phone ?? booking.guest_phone

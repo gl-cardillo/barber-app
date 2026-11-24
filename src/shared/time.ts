@@ -28,6 +28,12 @@ export function dayStartIso(key: DayKey, timeZone: string): string {
   return new Date(new TZDate(year, month - 1, day, timeZone).getTime()).toISOString()
 }
 
+export function zonedIso(key: DayKey, time: string, timeZone: string): string {
+  const [year, month, day] = key.split('-').map(Number)
+  const [hours, minutes] = time.split(':').map(Number)
+  return new Date(new TZDate(year, month - 1, day, hours, minutes, timeZone).getTime()).toISOString()
+}
+
 // 0 = sunday, matching working_hours.weekday
 export const weekdayOfKey = (key: DayKey) => new Date(`${key}T12:00:00Z`).getUTCDay()
 

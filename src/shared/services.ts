@@ -6,6 +6,19 @@ export type Service = Tables<'services'>
 
 export const servicesKey = ['services'] as const
 
+export function useAllServices() {
+  const supabase = useSupabase()
+
+  return useQuery({
+    queryKey: [...servicesKey, 'all'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('services').select('*').order('sort_order').order('name')
+      if (error) throw error
+      return data
+    },
+  })
+}
+
 export function useActiveServices() {
   const supabase = useSupabase()
 

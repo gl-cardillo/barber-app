@@ -34,7 +34,7 @@ export function useMyBookings() {
   })
 }
 
-function useInvalidateBookings() {
+export function useInvalidateBookings() {
   const queryClient = useQueryClient()
   return () =>
     Promise.all([
