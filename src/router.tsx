@@ -12,6 +12,7 @@ import { ChooseSlotPage } from './pages/customer/ChooseSlotPage'
 import { ConfirmBookingPage } from './pages/customer/ConfirmBookingPage'
 import { BookingSuccessPage } from './pages/customer/BookingSuccessPage'
 import { BarberHomePage } from './pages/barber/BarberHomePage'
+import { BarberBookingPage } from './pages/barber/BarberBookingPage'
 
 export const router = createBrowserRouter([
   {
@@ -48,7 +49,10 @@ export const router = createBrowserRouter([
             children: [
               {
                 element: <BarberLayout />,
-                children: [{ path: '/barber', element: <BarberHomePage /> }],
+                children: [
+                  { path: '/barber', element: <BarberHomePage /> },
+                  { path: '/barber/bookings/:bookingId', element: <BarberBookingPage /> },
+                ],
               },
             ],
           },

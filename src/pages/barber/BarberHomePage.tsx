@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { customerName, splitAgenda, useDayAgenda, type AgendaBooking } from '../../shared/agenda'
 import { displayStatus } from '../../shared/bookingStatus'
@@ -130,8 +130,11 @@ function AgendaRow({ booking, timeZone, now }: { booking: AgendaBooking; timeZon
   const inProgress = status === 'upcoming' && Date.parse(booking.starts_at) <= now
 
   return (
-    <article
-      className={`flex gap-4 rounded-xl bg-white px-4 py-3 ${inProgress ? 'ring-2 ring-neutral-900' : 'ring-1 ring-neutral-200'}`}
+    <Link
+      to={`/barber/bookings/${booking.id}`}
+      className={`flex gap-4 rounded-xl bg-white px-4 py-3 ${
+        inProgress ? 'ring-2 ring-neutral-900' : 'ring-1 ring-neutral-200 hover:ring-neutral-400'
+      }`}
     >
       <div className="w-14 shrink-0 tabular-nums">
         <p className="font-semibold text-neutral-900">{formatTime(booking.starts_at, timeZone, locale)}</p>
@@ -152,7 +155,7 @@ function AgendaRow({ booking, timeZone, now }: { booking: AgendaBooking; timeZon
       >
         {inProgress ? t('agenda.inProgress') : t(`agenda.status.${status}`)}
       </span>
-    </article>
+    </Link>
   )
 }
 

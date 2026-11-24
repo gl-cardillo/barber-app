@@ -6,3 +6,6 @@ export function normalizePhone(input: string): string | null {
   if (!value.startsWith('+')) value = `${DEFAULT_COUNTRY_CODE}${value}`
   return /^\+\d{8,15}$/.test(value) ? value : null
 }
+
+export const whatsAppUrl = (phone: string) =>
+  `https://wa.me/${(normalizePhone(phone) ?? phone).replace(/\D/g, '')}`

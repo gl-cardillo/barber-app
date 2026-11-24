@@ -6,10 +6,29 @@ import { addDaysToKey, dayKeyOf, dayStartIso, type DayKey } from './time'
 
 export type AgendaBooking = Booking & {
   service: Pick<Tables<'services'>, 'name' | 'duration_minutes' | 'price_cents'> | null
-  customer: Pick<Tables<'profiles'>, 'full_name' | 'phone'> | null
+  customer: Pick<Tables<'profiles'>, 'full_name' | 'phone' | 'email'> | null
 }
 
+const agendaSelect =
+  '*, service:services(name, duration_minutes, price_cents), customer:profiles(full_name, phone, email)' as const
+
 export const agendaDayKey = (day: DayKey) => [...bookingsKey, 'day', day] as const
+export const agendaBookingKey = (id: string | undefined) => [...bookingsKey, 'detail', id] as const
+
+export function useAgendaBooking(id: string | undefined) {
+  const supabase = useSupabase()
+
+  return useQuery({
+    queryKey: agendaBookingKey(id),
+    enabled: !!id,
+    queryFn: async (): Promise<AgendaBooking | null> => {
+      if (!id) return null
+      const { data, error } = await supabase.from('bookings').select(agendaSelect).eq('id', id).maybeSingle()
+      if (error) throw error
+      return data
+    },
+  })
+}
 
 export function useDayAgenda(day: DayKey, timeZone: string | undefined) {
   const supabase = useSupabase()
@@ -21,9 +40,7 @@ export function useDayAgenda(day: DayKey, timeZone: string | undefined) {
       if (!timeZone) return []
       const { data, error } = await supabase
         .from('bookings')
-        .select(
-          '*, service:services(name, duration_minutes, price_cents), customer:profiles(full_name, phone)',
-        )
+        .select(agendaSelect)
         .gte('starts_at', dayStartIso(day, timeZone))
         .lt('starts_at', dayStartIso(addDaysToKey(day, 1), timeZone))
         .order('starts_at')
