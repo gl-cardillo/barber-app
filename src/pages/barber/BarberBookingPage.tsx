@@ -37,7 +37,8 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
   const inProgress = status === 'upcoming' && Date.parse(booking.starts_at) <= now
   const phone = customerPhone(booking)
   const email = booking.customer?.email
-  const moved = (useLocation().state as { moved?: boolean } | null)?.moved && booking.status === 'booked'
+  const notice = (useLocation().state as { notice?: 'moved' | 'created' } | null)?.notice
+  const showNotice = !!notice && booking.status === 'booked'
 
   return (
     <>
@@ -55,9 +56,9 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
         {!booking.customer_id && <span className="text-sm text-neutral-500">{t('agenda.walkIn')}</span>}
       </div>
 
-      {moved && (
+      {showNotice && (
         <p role="status" className="mb-4 rounded-lg bg-green-100 px-4 py-3 text-sm font-medium text-green-800">
-          {t('bookings.moved')}
+          {notice === 'moved' ? t('bookings.moved') : t('agenda.created')}
         </p>
       )}
 

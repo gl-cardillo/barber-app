@@ -69,6 +69,13 @@ export function BarberHomePage() {
         <WeekStrip day={day} today={today} timeZone={timeZone} onSelect={goTo} />
       </div>
 
+      <Link
+        to={`/barber/bookings/new?day=${day}`}
+        className="mt-4 block rounded-lg bg-neutral-900 px-4 py-3 text-center font-medium text-white hover:bg-neutral-700"
+      >
+        {t('agenda.add')}
+      </Link>
+
       <div className="mt-6">
         {agenda.isError ? (
           <ErrorMessage error={agenda.error} />

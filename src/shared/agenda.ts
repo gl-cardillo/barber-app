@@ -77,6 +77,36 @@ export function useWeekCounts(weekStart: DayKey, timeZone: string | undefined) {
   })
 }
 
+export type NewBarberBooking = {
+  serviceId: string
+  startsAt: string
+  customerId?: string
+  guestName?: string
+  guestPhone?: string
+  notes?: string
+}
+
+export function useBarberCreateBooking() {
+  const supabase = useSupabase()
+  const invalidate = useInvalidateBookings()
+
+  return useMutation({
+    mutationFn: async (input: NewBarberBooking) => {
+      const { data, error } = await supabase.rpc('barber_create_booking', {
+        p_service_id: input.serviceId,
+        p_starts_at: input.startsAt,
+        p_customer_id: input.customerId,
+        p_guest_name: input.guestName,
+        p_guest_phone: input.guestPhone,
+        p_notes: input.notes,
+      })
+      if (error) throw error
+      return data
+    },
+    onSettled: invalidate,
+  })
+}
+
 export function useBarberCancelBooking() {
   const supabase = useSupabase()
   const invalidate = useInvalidateBookings()
