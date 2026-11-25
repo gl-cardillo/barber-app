@@ -3,12 +3,14 @@ import { useTranslation } from 'react-i18next'
 import { customerName, splitAgenda, useDayAgenda, type AgendaBooking } from '../../shared/agenda'
 import { displayStatus } from '../../shared/bookingStatus'
 import { useShopSettings } from '../../shared/settings'
+import { useDayTimeOff, type TimeOff } from '../../shared/timeOff'
 import { useNow } from '../../shared/useNow'
 import { addDaysToKey, dateLocale, formatDayKey, formatTime, isDayKey, todayKey, type DayKey } from '../../shared/time'
 import { ChevronIcon } from '../../components/ChevronIcon'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { statusStyles } from '../../components/statusStyles'
 import { WeekStrip } from '../../components/WeekStrip'
+import { TimeOffRow } from './TimeOffRow'
 
 export function BarberHomePage() {
   const { t, i18n } = useTranslation()
@@ -21,6 +23,7 @@ export function BarberHomePage() {
   const requested = searchParams.get('day')
   const day = isDayKey(requested) ? requested : today
   const agenda = useDayAgenda(day, timeZone)
+  const timeOff = useDayTimeOff(day, timeZone)
 
   const goTo = (next: DayKey) =>
     setSearchParams(
@@ -69,46 +72,74 @@ export function BarberHomePage() {
         <WeekStrip day={day} today={today} timeZone={timeZone} onSelect={goTo} />
       </div>
 
-      <Link
-        to={`/barber/bookings/new?day=${day}`}
-        className="mt-4 block rounded-lg bg-neutral-900 px-4 py-3 text-center font-medium text-white hover:bg-neutral-700"
-      >
-        {t('agenda.add')}
-      </Link>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <Link
+          to={`/barber/bookings/new?day=${day}`}
+          className="rounded-lg bg-neutral-900 px-4 py-3 text-center font-medium text-white hover:bg-neutral-700"
+        >
+          {t('agenda.add')}
+        </Link>
+        <Link
+          to={`/barber/time-off/new?day=${day}`}
+          className="rounded-lg bg-white px-4 py-3 text-center font-medium text-neutral-900 ring-1 ring-neutral-200 hover:ring-neutral-400"
+        >
+          {t('timeOff.add')}
+        </Link>
+      </div>
 
       <div className="mt-6">
-        {agenda.isError ? (
-          <ErrorMessage error={agenda.error} />
-        ) : !agenda.data ? (
+        {agenda.isError || timeOff.isError ? (
+          <ErrorMessage error={agenda.error ?? timeOff.error} />
+        ) : !agenda.data || !timeOff.data ? (
           <AgendaSkeleton />
         ) : (
-          <DayList bookings={agenda.data} timeZone={timeZone} />
+          <DayList day={day} bookings={agenda.data} blocks={timeOff.data} timeZone={timeZone} />
         )}
       </div>
     </>
   )
 }
 
-function DayList({ bookings, timeZone }: { bookings: AgendaBooking[]; timeZone: string }) {
+function DayList({
+  day,
+  bookings,
+  blocks,
+  timeZone,
+}: {
+  day: DayKey
+  bookings: AgendaBooking[]
+  blocks: TimeOff[]
+  timeZone: string
+}) {
   const { t } = useTranslation()
   const now = useNow()
   const { active, cancelled } = splitAgenda(bookings)
+  const items = [
+    ...active.map((booking) => ({ kind: 'booking' as const, startsAt: booking.starts_at, booking })),
+    ...blocks.map((block) => ({ kind: 'block' as const, startsAt: block.starts_at, block })),
+  ].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
 
   return (
     <>
       <p className="text-sm text-neutral-600">{t('agenda.count', { count: active.length })}</p>
 
-      {active.length === 0 ? (
+      {items.length === 0 ? (
         <p className="mt-3 rounded-xl bg-white p-6 text-center text-neutral-600 ring-1 ring-neutral-200">
           {t('agenda.empty')}
         </p>
       ) : (
         <ul className="mt-3 space-y-2">
-          {active.map((booking) => (
-            <li key={booking.id}>
-              <AgendaRow booking={booking} timeZone={timeZone} now={now} />
-            </li>
-          ))}
+          {items.map((item) =>
+            item.kind === 'booking' ? (
+              <li key={item.booking.id}>
+                <AgendaRow booking={item.booking} timeZone={timeZone} now={now} />
+              </li>
+            ) : (
+              <li key={item.block.id}>
+                <TimeOffRow block={item.block} day={day} timeZone={timeZone} />
+              </li>
+            ),
+          )}
         </ul>
       )}
 

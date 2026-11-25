@@ -1,0 +1,74 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useDeleteTimeOff, type TimeOff } from '../../shared/timeOff'
+import { addDaysToKey, dateLocale, dayKeyOf, dayStartIso, formatDateTime, formatTime, type DayKey } from '../../shared/time'
+import { ErrorMessage } from '../../components/ErrorMessage'
+
+export function TimeOffRow({ block, day, timeZone }: { block: TimeOff; day: DayKey; timeZone: string }) {
+  const { t, i18n } = useTranslation()
+  const locale = dateLocale(i18n.resolvedLanguage)
+  const deleteTimeOff = useDeleteTimeOff()
+  const [confirming, setConfirming] = useState(false)
+
+  const allDay =
+    Date.parse(block.starts_at) <= Date.parse(dayStartIso(day, timeZone)) &&
+    Date.parse(block.ends_at) >= Date.parse(dayStartIso(addDaysToKey(day, 1), timeZone))
+  const label = (iso: string) =>
+    dayKeyOf(iso, timeZone) === day ? formatTime(iso, timeZone, locale) : formatDateTime(iso, 'd MMM HH:mm', timeZone, locale)
+
+  return (
+    <div className="rounded-xl bg-neutral-100 px-4 py-3 ring-1 ring-neutral-200 ring-inset">
+      <div className="flex gap-4">
+        <div className="w-14 shrink-0 text-sm tabular-nums text-neutral-700">
+          {allDay ? (
+            <p className="font-semibold">{t('timeOff.allDay')}</p>
+          ) : (
+            <>
+              <p className="font-semibold">{label(block.starts_at)}</p>
+              <p className="text-neutral-500">{label(block.ends_at)}</p>
+            </>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-neutral-700">{t('timeOff.blocked')}</p>
+          {block.reason && <p className="truncate text-sm text-neutral-600">{block.reason}</p>}
+        </div>
+        {!confirming && (
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="h-fit shrink-0 text-sm font-medium text-neutral-600 underline underline-offset-2 hover:text-neutral-900"
+          >
+            {t('timeOff.remove')}
+          </button>
+        )}
+      </div>
+
+      {confirming && (
+        <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+          <span className="mr-auto text-sm text-neutral-700">{t('timeOff.removeConfirm')}</span>
+          <button
+            type="button"
+            onClick={() => setConfirming(false)}
+            className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 ring-1 ring-neutral-200 hover:ring-neutral-400"
+          >
+            {t('bookings.keep')}
+          </button>
+          <button
+            type="button"
+            disabled={deleteTimeOff.isPending}
+            onClick={() => deleteTimeOff.mutate(block.id)}
+            className="rounded-lg bg-neutral-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-neutral-700 disabled:opacity-60"
+          >
+            {t('timeOff.removeYes')}
+          </button>
+        </div>
+      )}
+      {deleteTimeOff.isError && (
+        <div className="mt-3">
+          <ErrorMessage error={deleteTimeOff.error} />
+        </div>
+      )}
+    </div>
+  )
+}

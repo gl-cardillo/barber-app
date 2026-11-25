@@ -15,6 +15,7 @@ import { BarberHomePage } from './pages/barber/BarberHomePage'
 import { BarberBookingPage } from './pages/barber/BarberBookingPage'
 import { MoveBookingPage } from './pages/barber/MoveBookingPage'
 import { NewBookingPage } from './pages/barber/NewBookingPage'
+import { NewTimeOffPage } from './pages/barber/NewTimeOffPage'
 
 export const router = createBrowserRouter([
   {
@@ -56,6 +57,7 @@ export const router = createBrowserRouter([
                   { path: '/barber/bookings/new', element: <NewBookingPage /> },
                   { path: '/barber/bookings/:bookingId', element: <BarberBookingPage /> },
                   { path: '/barber/bookings/:bookingId/move', element: <MoveBookingPage /> },
+                  { path: '/barber/time-off/new', element: <NewTimeOffPage /> },
                 ],
               },
             ],
