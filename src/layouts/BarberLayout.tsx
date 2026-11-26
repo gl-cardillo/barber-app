@@ -1,9 +1,11 @@
 import { Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AppHeader } from '../components/AppHeader'
+import { useAgendaRealtime } from '../shared/realtime'
 
 export function BarberLayout() {
   const { t } = useTranslation()
+  useAgendaRealtime()
 
   return (
     <div className="min-h-screen bg-neutral-100">
