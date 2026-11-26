@@ -1,0 +1,31 @@
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { ChevronIcon } from '../../../components/ChevronIcon'
+
+export function ManagePage() {
+  const { t } = useTranslation()
+
+  const sections = [{ to: '/barber/manage/services', title: t('manage.services'), text: t('manage.servicesText') }]
+
+  return (
+    <>
+      <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">{t('manage.title')}</h1>
+      <ul className="mt-6 space-y-2">
+        {sections.map((section) => (
+          <li key={section.to}>
+            <Link
+              to={section.to}
+              className="flex items-center gap-4 rounded-xl bg-white px-4 py-3 ring-1 ring-neutral-200 hover:ring-neutral-400"
+            >
+              <div className="min-w-0 flex-1">
+                <p className="font-medium text-neutral-900">{section.title}</p>
+                <p className="text-sm text-neutral-600">{section.text}</p>
+              </div>
+              <ChevronIcon className="size-5 shrink-0 text-neutral-400" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}

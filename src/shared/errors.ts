@@ -10,6 +10,7 @@ export const ERROR_CODES = [
   'NOT_AUTHORIZED',
   'GUEST_NAME_REQUIRED',
   'BOOKING_NOT_STARTED',
+  'SERVICE_IN_USE',
 ] as const
 
 export type ErrorCode = (typeof ERROR_CODES)[number] | 'generic'

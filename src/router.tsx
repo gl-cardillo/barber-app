@@ -16,6 +16,9 @@ import { BarberBookingPage } from './pages/barber/BarberBookingPage'
 import { MoveBookingPage } from './pages/barber/MoveBookingPage'
 import { NewBookingPage } from './pages/barber/NewBookingPage'
 import { NewTimeOffPage } from './pages/barber/NewTimeOffPage'
+import { ManagePage } from './pages/barber/manage/ManagePage'
+import { ServicesPage } from './pages/barber/manage/ServicesPage'
+import { ServiceFormPage } from './pages/barber/manage/ServiceFormPage'
 
 export const router = createBrowserRouter([
   {
@@ -58,6 +61,10 @@ export const router = createBrowserRouter([
                   { path: '/barber/bookings/:bookingId', element: <BarberBookingPage /> },
                   { path: '/barber/bookings/:bookingId/move', element: <MoveBookingPage /> },
                   { path: '/barber/time-off/new', element: <NewTimeOffPage /> },
+                  { path: '/barber/manage', element: <ManagePage /> },
+                  { path: '/barber/manage/services', element: <ServicesPage /> },
+                  { path: '/barber/manage/services/new', element: <ServiceFormPage /> },
+                  { path: '/barber/manage/services/:serviceId', element: <ServiceFormPage /> },
                 ],
               },
             ],
