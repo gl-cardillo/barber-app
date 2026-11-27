@@ -1,8 +1,10 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Tables } from './database.types'
+import { slotsKey } from './slots'
 import { useSupabase } from './supabase'
 
 export type WorkingHours = Tables<'working_hours'>
+export type HoursRange = Pick<WorkingHours, 'weekday' | 'start_time' | 'end_time'>
 
 export const workingHoursKey = ['working_hours'] as const
 
@@ -21,5 +23,24 @@ export function useWorkingHours() {
       if (error) throw error
       return data
     },
+  })
+}
+
+export function useSaveWorkingHours() {
+  const supabase = useSupabase()
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async (hours: HoursRange[]) => {
+      const { data, error } = await supabase.rpc('barber_set_working_hours', { p_hours: hours })
+      if (error) throw error
+      return data
+    },
+    onSuccess: (data) => queryClient.setQueryData(workingHoursKey, data),
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: workingHoursKey }),
+        queryClient.invalidateQueries({ queryKey: slotsKey }),
+      ]),
   })
 }

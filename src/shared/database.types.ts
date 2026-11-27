@@ -330,6 +330,21 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      barber_set_working_hours: {
+        Args: { p_hours: Json }
+        Returns: {
+          end_time: string
+          id: string
+          start_time: string
+          weekday: number
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "working_hours"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       book_slot: {
         Args: { p_notes?: string; p_service_id: string; p_starts_at: string }
         Returns: {

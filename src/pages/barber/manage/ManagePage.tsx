@@ -5,7 +5,10 @@ import { ChevronIcon } from '../../../components/ChevronIcon'
 export function ManagePage() {
   const { t } = useTranslation()
 
-  const sections = [{ to: '/barber/manage/services', title: t('manage.services'), text: t('manage.servicesText') }]
+  const sections = [
+    { to: '/barber/manage/services', title: t('manage.services'), text: t('manage.servicesText') },
+    { to: '/barber/manage/hours', title: t('manage.hours'), text: t('manage.hoursText') },
+  ]
 
   return (
     <>

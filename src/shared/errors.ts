@@ -11,6 +11,8 @@ export const ERROR_CODES = [
   'GUEST_NAME_REQUIRED',
   'BOOKING_NOT_STARTED',
   'SERVICE_IN_USE',
+  'HOURS_INVALID',
+  'HOURS_OVERLAP',
 ] as const
 
 export type ErrorCode = (typeof ERROR_CODES)[number] | 'generic'
