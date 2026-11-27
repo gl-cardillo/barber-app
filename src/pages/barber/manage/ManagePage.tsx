@@ -8,6 +8,7 @@ export function ManagePage() {
   const sections = [
     { to: '/barber/manage/services', title: t('manage.services'), text: t('manage.servicesText') },
     { to: '/barber/manage/hours', title: t('manage.hours'), text: t('manage.hoursText') },
+    { to: '/barber/manage/time-off', title: t('manage.timeOff'), text: t('manage.timeOffText') },
   ]
 
   return (

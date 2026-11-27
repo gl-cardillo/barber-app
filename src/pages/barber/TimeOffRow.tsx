@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDeleteTimeOff, type TimeOff } from '../../shared/timeOff'
 import { addDaysToKey, dateLocale, dayKeyOf, dayStartIso, formatDateTime, formatTime, type DayKey } from '../../shared/time'
@@ -7,8 +7,6 @@ import { ErrorMessage } from '../../components/ErrorMessage'
 export function TimeOffRow({ block, day, timeZone }: { block: TimeOff; day: DayKey; timeZone: string }) {
   const { t, i18n } = useTranslation()
   const locale = dateLocale(i18n.resolvedLanguage)
-  const deleteTimeOff = useDeleteTimeOff()
-  const [confirming, setConfirming] = useState(false)
 
   const allDay =
     Date.parse(block.starts_at) <= Date.parse(dayStartIso(day, timeZone)) &&
@@ -17,8 +15,9 @@ export function TimeOffRow({ block, day, timeZone }: { block: TimeOff; day: DayK
     dayKeyOf(iso, timeZone) === day ? formatTime(iso, timeZone, locale) : formatDateTime(iso, 'd MMM HH:mm', timeZone, locale)
 
   return (
-    <div className="rounded-xl bg-neutral-100 px-4 py-3 ring-1 ring-neutral-200 ring-inset">
-      <div className="flex gap-4">
+    <TimeOffCard
+      block={block}
+      when={
         <div className="w-14 shrink-0 text-sm tabular-nums text-neutral-700">
           {allDay ? (
             <p className="font-semibold">{t('timeOff.allDay')}</p>
@@ -29,8 +28,22 @@ export function TimeOffRow({ block, day, timeZone }: { block: TimeOff; day: DayK
             </>
           )}
         </div>
+      }
+    />
+  )
+}
+
+export function TimeOffCard({ block, when, title }: { block: TimeOff; when?: ReactNode; title?: ReactNode }) {
+  const { t } = useTranslation()
+  const deleteTimeOff = useDeleteTimeOff()
+  const [confirming, setConfirming] = useState(false)
+
+  return (
+    <div className="rounded-xl bg-neutral-100 px-4 py-3 ring-1 ring-neutral-200 ring-inset">
+      <div className="flex gap-4">
+        {when}
         <div className="min-w-0 flex-1">
-          <p className="font-medium text-neutral-700">{t('timeOff.blocked')}</p>
+          <p className="font-medium text-neutral-700">{title ?? t('timeOff.blocked')}</p>
           {block.reason && <p className="truncate text-sm text-neutral-600">{block.reason}</p>}
         </div>
         {!confirming && (

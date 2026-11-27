@@ -50,6 +50,27 @@ export function useDayAgenda(day: DayKey, timeZone: string | undefined) {
   })
 }
 
+export function useBookedBetween(startsAt: string | null, endsAt: string | null) {
+  const supabase = useSupabase()
+
+  return useQuery({
+    queryKey: [...bookingsKey, 'between', startsAt, endsAt],
+    enabled: !!startsAt && !!endsAt,
+    queryFn: async (): Promise<AgendaBooking[]> => {
+      if (!startsAt || !endsAt) return []
+      const { data, error } = await supabase
+        .from('bookings')
+        .select(agendaSelect)
+        .eq('status', 'booked')
+        .lt('starts_at', endsAt)
+        .gt('ends_at', startsAt)
+        .order('starts_at')
+      if (error) throw error
+      return data
+    },
+  })
+}
+
 export const agendaWeekKey = (weekStart: DayKey) => [...bookingsKey, 'week', weekStart] as const
 
 export function useWeekCounts(weekStart: DayKey, timeZone: string | undefined) {

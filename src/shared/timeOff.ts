@@ -28,6 +28,23 @@ export function useDayTimeOff(day: DayKey, timeZone: string | undefined) {
   })
 }
 
+export function useUpcomingTimeOff() {
+  const supabase = useSupabase()
+
+  return useQuery({
+    queryKey: [...timeOffKey, 'upcoming'],
+    queryFn: async (): Promise<TimeOff[]> => {
+      const { data, error } = await supabase
+        .from('time_off')
+        .select('*')
+        .gt('ends_at', new Date().toISOString())
+        .order('starts_at')
+      if (error) throw error
+      return data
+    },
+  })
+}
+
 function useInvalidateTimeOff() {
   const queryClient = useQueryClient()
   return () =>
