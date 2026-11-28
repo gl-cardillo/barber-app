@@ -1,85 +1,107 @@
+import type { ComponentType } from 'react'
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { PublicOnly, RequireOnboarded, RequireRole, RequireSession, RoleRedirect } from './routes/guards'
 import { CustomerLayout } from './layouts/CustomerLayout'
 import { BarberLayout } from './layouts/BarberLayout'
 import { LoginPage } from './pages/LoginPage'
 import { OnboardingPage } from './pages/OnboardingPage'
-import { CustomerHomePage } from './pages/customer/CustomerHomePage'
-import { MyBookingsPage } from './pages/customer/MyBookingsPage'
-import { RescheduleBookingPage } from './pages/customer/RescheduleBookingPage'
-import { ChooseServicePage } from './pages/customer/ChooseServicePage'
-import { ChooseSlotPage } from './pages/customer/ChooseSlotPage'
-import { ConfirmBookingPage } from './pages/customer/ConfirmBookingPage'
-import { BookingSuccessPage } from './pages/customer/BookingSuccessPage'
-import { BarberHomePage } from './pages/barber/BarberHomePage'
-import { BarberBookingPage } from './pages/barber/BarberBookingPage'
-import { MoveBookingPage } from './pages/barber/MoveBookingPage'
-import { NewBookingPage } from './pages/barber/NewBookingPage'
-import { NewTimeOffPage } from './pages/barber/NewTimeOffPage'
-import { ManagePage } from './pages/barber/manage/ManagePage'
-import { ServicesPage } from './pages/barber/manage/ServicesPage'
-import { ServiceFormPage } from './pages/barber/manage/ServiceFormPage'
-import { WorkingHoursPage } from './pages/barber/manage/WorkingHoursPage'
-import { TimeOffPage } from './pages/barber/manage/TimeOffPage'
-import { RulesPage } from './pages/barber/manage/RulesPage'
-import { ShopInfoPage } from './pages/barber/manage/ShopInfoPage'
+import { PageFallback } from './components/PageFallback'
+
+function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
+  return async () => ({ Component: (await load())[name] })
+}
 
 export const router = createBrowserRouter([
   {
-    element: <PublicOnly />,
-    children: [{ path: '/login', element: <LoginPage /> }],
-  },
-  {
-    element: <RequireSession />,
+    hydrateFallbackElement: <PageFallback />,
     children: [
-      { path: '/onboarding', element: <OnboardingPage /> },
       {
-        element: <RequireOnboarded />,
+        element: <PublicOnly />,
+        children: [{ path: '/login', element: <LoginPage /> }],
+      },
+      {
+        element: <RequireSession />,
         children: [
-          { path: '/', element: <RoleRedirect /> },
+          { path: '/onboarding', element: <OnboardingPage /> },
           {
-            element: <RequireRole role="customer" />,
+            element: <RequireOnboarded />,
             children: [
+              { path: '/', element: <RoleRedirect /> },
               {
-                element: <CustomerLayout />,
+                element: <RequireRole role="customer" />,
                 children: [
-                  { path: '/app', element: <CustomerHomePage /> },
-                  { path: '/app/bookings', element: <MyBookingsPage /> },
-                  { path: '/app/bookings/:bookingId/reschedule', element: <RescheduleBookingPage /> },
-                  { path: '/app/book', element: <ChooseServicePage /> },
-                  { path: '/app/book/success', element: <BookingSuccessPage /> },
-                  { path: '/app/book/:serviceId', element: <ChooseSlotPage /> },
-                  { path: '/app/book/:serviceId/confirm', element: <ConfirmBookingPage /> },
+                  {
+                    element: <CustomerLayout />,
+                    children: [
+                      { path: '/app', lazy: page(() => import('./pages/customer/CustomerHomePage'), 'CustomerHomePage') },
+                      { path: '/app/bookings', lazy: page(() => import('./pages/customer/MyBookingsPage'), 'MyBookingsPage') },
+                      {
+                        path: '/app/bookings/:bookingId/reschedule',
+                        lazy: page(() => import('./pages/customer/RescheduleBookingPage'), 'RescheduleBookingPage'),
+                      },
+                      { path: '/app/book', lazy: page(() => import('./pages/customer/ChooseServicePage'), 'ChooseServicePage') },
+                      {
+                        path: '/app/book/success',
+                        lazy: page(() => import('./pages/customer/BookingSuccessPage'), 'BookingSuccessPage'),
+                      },
+                      { path: '/app/book/:serviceId', lazy: page(() => import('./pages/customer/ChooseSlotPage'), 'ChooseSlotPage') },
+                      {
+                        path: '/app/book/:serviceId/confirm',
+                        lazy: page(() => import('./pages/customer/ConfirmBookingPage'), 'ConfirmBookingPage'),
+                      },
+                    ],
+                  },
                 ],
               },
-            ],
-          },
-          {
-            element: <RequireRole role="barber" />,
-            children: [
               {
-                element: <BarberLayout />,
+                element: <RequireRole role="barber" />,
                 children: [
-                  { path: '/barber', element: <BarberHomePage /> },
-                  { path: '/barber/bookings/new', element: <NewBookingPage /> },
-                  { path: '/barber/bookings/:bookingId', element: <BarberBookingPage /> },
-                  { path: '/barber/bookings/:bookingId/move', element: <MoveBookingPage /> },
-                  { path: '/barber/time-off/new', element: <NewTimeOffPage /> },
-                  { path: '/barber/manage', element: <ManagePage /> },
-                  { path: '/barber/manage/services', element: <ServicesPage /> },
-                  { path: '/barber/manage/services/new', element: <ServiceFormPage /> },
-                  { path: '/barber/manage/services/:serviceId', element: <ServiceFormPage /> },
-                  { path: '/barber/manage/hours', element: <WorkingHoursPage /> },
-                  { path: '/barber/manage/time-off', element: <TimeOffPage /> },
-                  { path: '/barber/manage/rules', element: <RulesPage /> },
-                  { path: '/barber/manage/shop', element: <ShopInfoPage /> },
+                  {
+                    element: <BarberLayout />,
+                    children: [
+                      { path: '/barber', lazy: page(() => import('./pages/barber/BarberHomePage'), 'BarberHomePage') },
+                      { path: '/barber/bookings/new', lazy: page(() => import('./pages/barber/NewBookingPage'), 'NewBookingPage') },
+                      {
+                        path: '/barber/bookings/:bookingId',
+                        lazy: page(() => import('./pages/barber/BarberBookingPage'), 'BarberBookingPage'),
+                      },
+                      {
+                        path: '/barber/bookings/:bookingId/move',
+                        lazy: page(() => import('./pages/barber/MoveBookingPage'), 'MoveBookingPage'),
+                      },
+                      { path: '/barber/time-off/new', lazy: page(() => import('./pages/barber/NewTimeOffPage'), 'NewTimeOffPage') },
+                      { path: '/barber/manage', lazy: page(() => import('./pages/barber/manage/ManagePage'), 'ManagePage') },
+                      {
+                        path: '/barber/manage/services',
+                        lazy: page(() => import('./pages/barber/manage/ServicesPage'), 'ServicesPage'),
+                      },
+                      {
+                        path: '/barber/manage/services/new',
+                        lazy: page(() => import('./pages/barber/manage/ServiceFormPage'), 'ServiceFormPage'),
+                      },
+                      {
+                        path: '/barber/manage/services/:serviceId',
+                        lazy: page(() => import('./pages/barber/manage/ServiceFormPage'), 'ServiceFormPage'),
+                      },
+                      {
+                        path: '/barber/manage/hours',
+                        lazy: page(() => import('./pages/barber/manage/WorkingHoursPage'), 'WorkingHoursPage'),
+                      },
+                      {
+                        path: '/barber/manage/time-off',
+                        lazy: page(() => import('./pages/barber/manage/TimeOffPage'), 'TimeOffPage'),
+                      },
+                      { path: '/barber/manage/rules', lazy: page(() => import('./pages/barber/manage/RulesPage'), 'RulesPage') },
+                      { path: '/barber/manage/shop', lazy: page(() => import('./pages/barber/manage/ShopInfoPage'), 'ShopInfoPage') },
+                    ],
+                  },
                 ],
               },
             ],
           },
         ],
       },
+      { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
-  { path: '*', element: <Navigate to="/" replace /> },
 ])
