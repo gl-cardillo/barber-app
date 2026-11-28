@@ -242,6 +242,18 @@ const en: Translations = {
     barberExempt: 'These rules apply to customers. You can always add or move appointments from the agenda.',
     saved: 'Rules saved.',
   },
+  shopInfo: {
+    title: 'Shop details',
+    text: 'Name, address and phone',
+    name: 'Shop name',
+    address: 'Address (optional)',
+    addressPlaceholder: 'E.g. Via Roma 12, Milan',
+    addressHint: 'Also used for the “Directions” button on Google Maps.',
+    phone: 'Phone (optional)',
+    phoneHint: 'Customers can call you when they can no longer change a booking online.',
+    visibleHint: 'Customers can see this information.',
+    saved: 'Details saved.',
+  },
   roles: {
     customer: 'Customer',
     barber: 'Barber',

@@ -240,6 +240,18 @@ const it = {
     barberExempt: 'Queste regole valgono per i clienti. Tu puoi sempre aggiungere o spostare appuntamenti dall’agenda.',
     saved: 'Regole salvate.',
   },
+  shopInfo: {
+    title: 'Dati del negozio',
+    text: 'Nome, indirizzo e telefono',
+    name: 'Nome del negozio',
+    address: 'Indirizzo (facoltativo)',
+    addressPlaceholder: 'Es. Via Roma 12, Milano',
+    addressHint: 'Usato anche per il pulsante “Indicazioni” su Google Maps.',
+    phone: 'Telefono (facoltativo)',
+    phoneHint: 'I clienti possono chiamarti quando non possono più modificare online.',
+    visibleHint: 'Queste informazioni sono visibili ai clienti.',
+    saved: 'Dati salvati.',
+  },
   roles: {
     customer: 'Cliente',
     barber: 'Barbiere',
