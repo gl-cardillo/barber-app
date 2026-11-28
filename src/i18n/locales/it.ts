@@ -209,6 +209,37 @@ const it = {
     addTimeOff: 'Aggiungi chiusura',
     noTimeOff: 'Nessuna chiusura in programma.',
   },
+  rules: {
+    title: 'Regole di prenotazione',
+    text: 'Anticipo, preavviso, annullamenti e limiti',
+    none: 'Nessuno',
+    hours_one: '{{count}} ora',
+    hours_other: '{{count}} ore',
+    days_one: '{{count}} giorno',
+    days_other: '{{count}} giorni',
+    booking_window_days: {
+      label: 'Prenotabile fino a',
+      hint: 'Quanti giorni in avanti i clienti possono prenotare.',
+    },
+    min_notice_minutes: {
+      label: 'Preavviso minimo',
+      hint: 'Quanto prima dell’orario i clienti devono prenotare.',
+    },
+    cancel_notice_minutes: {
+      label: 'Modifiche e annullamenti fino a',
+      hint: 'Fino a quanto prima i clienti possono spostare o annullare online.',
+    },
+    max_upcoming_per_customer: {
+      label: 'Prenotazioni attive per cliente',
+      hint: 'Quanti appuntamenti futuri può avere un cliente nello stesso momento.',
+    },
+    slot_step_minutes: {
+      label: 'Intervallo tra gli orari',
+      hint: 'Ogni quanto parte un orario prenotabile, es. 15 min dà 9:00, 9:15, 9:30…',
+    },
+    barberExempt: 'Queste regole valgono per i clienti. Tu puoi sempre aggiungere o spostare appuntamenti dall’agenda.',
+    saved: 'Regole salvate.',
+  },
   roles: {
     customer: 'Cliente',
     barber: 'Barbiere',

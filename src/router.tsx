@@ -21,6 +21,7 @@ import { ServicesPage } from './pages/barber/manage/ServicesPage'
 import { ServiceFormPage } from './pages/barber/manage/ServiceFormPage'
 import { WorkingHoursPage } from './pages/barber/manage/WorkingHoursPage'
 import { TimeOffPage } from './pages/barber/manage/TimeOffPage'
+import { RulesPage } from './pages/barber/manage/RulesPage'
 
 export const router = createBrowserRouter([
   {
@@ -69,6 +70,7 @@ export const router = createBrowserRouter([
                   { path: '/barber/manage/services/:serviceId', element: <ServiceFormPage /> },
                   { path: '/barber/manage/hours', element: <WorkingHoursPage /> },
                   { path: '/barber/manage/time-off', element: <TimeOffPage /> },
+                  { path: '/barber/manage/rules', element: <RulesPage /> },
                 ],
               },
             ],

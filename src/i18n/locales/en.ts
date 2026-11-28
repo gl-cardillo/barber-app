@@ -211,6 +211,37 @@ const en: Translations = {
     addTimeOff: 'Add time off',
     noTimeOff: 'No upcoming time off.',
   },
+  rules: {
+    title: 'Booking rules',
+    text: 'How far ahead, notice, cancellations and limits',
+    none: 'None',
+    hours_one: '{{count}} hour',
+    hours_other: '{{count}} hours',
+    days_one: '{{count}} day',
+    days_other: '{{count}} days',
+    booking_window_days: {
+      label: 'Bookable up to',
+      hint: 'How many days ahead customers can book.',
+    },
+    min_notice_minutes: {
+      label: 'Minimum notice',
+      hint: 'How long before the time customers must book.',
+    },
+    cancel_notice_minutes: {
+      label: 'Changes and cancellations up to',
+      hint: 'How long before the appointment customers can still move or cancel online.',
+    },
+    max_upcoming_per_customer: {
+      label: 'Active bookings per customer',
+      hint: 'How many future appointments a customer can have at the same time.',
+    },
+    slot_step_minutes: {
+      label: 'Gap between start times',
+      hint: 'How often a bookable time starts, e.g. 15 min gives 9:00, 9:15, 9:30…',
+    },
+    barberExempt: 'These rules apply to customers. You can always add or move appointments from the agenda.',
+    saved: 'Rules saved.',
+  },
   roles: {
     customer: 'Customer',
     barber: 'Barber',
