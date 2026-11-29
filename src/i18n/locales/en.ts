@@ -94,6 +94,52 @@ const en: Translations = {
   nav: {
     book: 'Book',
     myBookings: 'My appointments',
+    account: 'Profile',
+  },
+  account: {
+    title: 'Profile',
+    email: 'Email',
+    saved: 'Profile updated.',
+    delete: 'Delete my account',
+    deleteTitle: 'Delete your account?',
+    deleteUpcoming: 'Your upcoming appointments will be cancelled.',
+    deleteData: 'Your name, email, phone and notes will be erased.',
+    deleteHistory: 'The shop only keeps the dates and services of past appointments, with nothing that identifies you.',
+    keep: 'No, keep it',
+    deleteYes: 'Yes, delete',
+    deleting: 'Deleting…',
+    deleted: 'Your account has been deleted.',
+  },
+  privacy: {
+    title: 'Privacy policy',
+    updated: 'Last updated: November 2026',
+    controllerTitle: 'Data controller',
+    sections: [
+      {
+        title: 'What we collect',
+        body: 'When you sign in with Google we receive your name and email. We then ask for a phone number. For each booking we store the service, date, time, status and any note you write.',
+      },
+      {
+        title: 'Why we use it',
+        body: 'Only to manage your appointments and, when needed, to contact you about a change. The legal basis is providing the service you ask for (GDPR art. 6(1)(b)). We do no marketing and never sell or share your data.',
+      },
+      {
+        title: 'Who processes it for us',
+        body: 'Supabase hosts the database and handles sign-in. Google provides sign-in with your Google account. They only see what they need to provide these services.',
+      },
+      {
+        title: 'How long we keep it',
+        body: 'For as long as your account exists. If you delete it, we erase your name, email, phone and notes. For past appointments {{shop}} keeps only the date and service, anonymously.',
+      },
+      {
+        title: 'Cookies and local storage',
+        body: 'We use no tracking cookies or third-party analytics. Your browser only stores what keeps you signed in and remembers your language.',
+      },
+      {
+        title: 'Your rights',
+        body: 'You can view and correct your name and phone in your Profile and delete your account at any time from the same page. For access, portability or other requests you can contact {{shop}}. You also have the right to complain to the Italian data protection authority (Garante per la protezione dei dati personali).',
+      },
+    ],
   },
   agenda: {
     title: 'Agenda',

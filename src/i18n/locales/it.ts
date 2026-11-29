@@ -92,6 +92,52 @@ const it = {
   nav: {
     book: 'Prenota',
     myBookings: 'Le mie prenotazioni',
+    account: 'Profilo',
+  },
+  account: {
+    title: 'Profilo',
+    email: 'Email',
+    saved: 'Profilo aggiornato.',
+    delete: 'Elimina il mio account',
+    deleteTitle: 'Eliminare il tuo account?',
+    deleteUpcoming: 'Le tue prenotazioni in programma verranno annullate.',
+    deleteData: 'Nome, email, telefono e note verranno cancellati.',
+    deleteHistory: 'Il negozio conserva solo date e servizi degli appuntamenti passati, senza alcun dato che ti identifichi.',
+    keep: 'No, tienilo',
+    deleteYes: 'Sì, elimina',
+    deleting: 'Eliminazione…',
+    deleted: 'Il tuo account è stato eliminato.',
+  },
+  privacy: {
+    title: 'Informativa sulla privacy',
+    updated: 'Ultimo aggiornamento: novembre 2026',
+    controllerTitle: 'Titolare del trattamento',
+    sections: [
+      {
+        title: 'Quali dati raccogliamo',
+        body: 'Quando accedi con Google riceviamo il tuo nome e la tua email. Ti chiediamo poi un numero di telefono. Per ogni prenotazione salviamo servizio, data, ora, stato ed eventuale nota che scrivi.',
+      },
+      {
+        title: 'Perché li usiamo',
+        body: 'Solo per gestire i tuoi appuntamenti e, se serve, contattarti per un cambio o un imprevisto. La base giuridica è l’esecuzione del servizio che richiedi (art. 6.1.b GDPR). Non facciamo marketing e non vendiamo o cediamo i tuoi dati.',
+      },
+      {
+        title: 'Chi li tratta per nostro conto',
+        body: 'Supabase ospita il database e gestisce l’accesso. Google fornisce l’accesso con il tuo account Google. Vedono solo ciò che serve a fornire questi servizi.',
+      },
+      {
+        title: 'Per quanto tempo',
+        body: 'Finché il tuo account esiste. Se lo elimini, cancelliamo nome, email, telefono e note. Degli appuntamenti passati {{shop}} conserva solo data e servizio, in forma anonima.',
+      },
+      {
+        title: 'Cookie e memoria locale',
+        body: 'Non usiamo cookie di profilazione né statistiche di terze parti. Il browser conserva solo ciò che serve a farti restare connesso e a ricordare la lingua scelta.',
+      },
+      {
+        title: 'I tuoi diritti',
+        body: 'Puoi vedere e correggere nome e telefono nel tuo Profilo ed eliminare l’account in qualsiasi momento dalla stessa pagina. Per accesso, portabilità o altre richieste puoi contattare {{shop}}. Hai anche diritto di presentare reclamo al Garante per la protezione dei dati personali.',
+      },
+    ],
   },
   agenda: {
     title: 'Agenda',

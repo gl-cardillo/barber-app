@@ -14,6 +14,7 @@ export function CustomerLayout() {
       active: pathname === '/app' || pathname === '/app/book' || pathname.startsWith('/app/book/'),
     },
     { to: '/app/bookings', label: t('nav.myBookings'), active: pathname.startsWith('/app/bookings') },
+    { to: '/app/account', label: t('nav.account'), active: pathname === '/app/account' },
   ]
 
   return (

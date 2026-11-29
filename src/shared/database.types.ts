@@ -330,6 +330,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      delete_my_account: { Args: never; Returns: undefined }
       barber_set_working_hours: {
         Args: { p_hours: Json }
         Returns: {

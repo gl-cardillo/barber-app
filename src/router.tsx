@@ -39,6 +39,7 @@ export const router = createBrowserRouter([
                         path: '/app/bookings/:bookingId/reschedule',
                         lazy: page(() => import('./pages/customer/RescheduleBookingPage'), 'RescheduleBookingPage'),
                       },
+                      { path: '/app/account', lazy: page(() => import('./pages/customer/AccountPage'), 'AccountPage') },
                       { path: '/app/book', lazy: page(() => import('./pages/customer/ChooseServicePage'), 'ChooseServicePage') },
                       {
                         path: '/app/book/success',
@@ -101,6 +102,7 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      { path: '/privacy', lazy: page(() => import('./pages/PrivacyPage'), 'PrivacyPage') },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

@@ -54,3 +54,16 @@ export function useUpdateProfile() {
     },
   })
 }
+
+export function useDeleteAccount() {
+  const supabase = useSupabase()
+
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.rpc('delete_my_account')
+      if (error) throw error
+      await supabase.auth.signOut({ scope: 'local' })
+      window.location.replace('/login?deleted=1')
+    },
+  })
+}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
 import { useShopSettings } from '../shared/settings'
@@ -11,6 +12,7 @@ export function LoginPage() {
   const shopName = useShopSettings().data?.shop_name ?? t('app.name')
   const [redirecting, setRedirecting] = useState(false)
   const [error, setError] = useState<unknown>(null)
+  const accountDeleted = useSearchParams()[0].get('deleted') === '1'
 
   const signIn = async () => {
     setError(null)
@@ -37,6 +39,12 @@ export function LoginPage() {
           <p className="mt-2 text-neutral-600">{t('auth.tagline')}</p>
         </div>
 
+        {accountDeleted && (
+          <p role="status" className="mb-4 rounded-lg bg-green-100 px-4 py-3 text-center text-sm font-medium text-green-800">
+            {t('account.deleted')}
+          </p>
+        )}
+
         <div className="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-200">
           <button
             type="button"
@@ -50,6 +58,12 @@ export function LoginPage() {
           {error !== null && <ErrorMessage error={error} className="text-center" />}
           <p className="text-center text-sm text-neutral-500">{t('auth.phoneNote')}</p>
         </div>
+
+        <p className="mt-6 text-center text-sm">
+          <Link to="/privacy" className="text-neutral-600 underline underline-offset-2 hover:text-neutral-900">
+            {t('privacy.title')}
+          </Link>
+        </p>
       </div>
     </main>
   )
