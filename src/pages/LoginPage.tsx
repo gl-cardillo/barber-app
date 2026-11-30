@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
+import { isDemo, useDemoSignIn } from '../shared/demo'
 import { useShopSettings } from '../shared/settings'
 import { LanguageSwitcher } from '../components/LanguageSwitcher'
 import { GoogleIcon } from '../components/GoogleIcon'
@@ -45,19 +46,23 @@ export function LoginPage() {
           </p>
         )}
 
-        <div className="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-200">
-          <button
-            type="button"
-            onClick={signIn}
-            disabled={redirecting}
-            className="flex w-full items-center justify-center gap-3 rounded-lg border border-neutral-300 bg-white px-4 py-3 font-medium text-neutral-900 hover:bg-neutral-50 disabled:cursor-wait disabled:opacity-60"
-          >
-            <GoogleIcon className="size-5" />
-            {redirecting ? t('auth.redirecting') : t('auth.signInWithGoogle')}
-          </button>
-          {error !== null && <ErrorMessage error={error} className="text-center" />}
-          <p className="text-center text-sm text-neutral-500">{t('auth.phoneNote')}</p>
-        </div>
+        {isDemo ? (
+          <DemoSignIn />
+        ) : (
+          <div className="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-200">
+            <button
+              type="button"
+              onClick={signIn}
+              disabled={redirecting}
+              className="flex w-full items-center justify-center gap-3 rounded-lg border border-neutral-300 bg-white px-4 py-3 font-medium text-neutral-900 hover:bg-neutral-50 disabled:cursor-wait disabled:opacity-60"
+            >
+              <GoogleIcon className="size-5" />
+              {redirecting ? t('auth.redirecting') : t('auth.signInWithGoogle')}
+            </button>
+            {error !== null && <ErrorMessage error={error} className="text-center" />}
+            <p className="text-center text-sm text-neutral-500">{t('auth.phoneNote')}</p>
+          </div>
+        )}
 
         <p className="mt-6 text-center text-sm">
           <Link to="/privacy" className="text-neutral-600 underline underline-offset-2 hover:text-neutral-900">
@@ -66,5 +71,25 @@ export function LoginPage() {
         </p>
       </div>
     </main>
+  )
+}
+
+function DemoSignIn() {
+  const { t } = useTranslation()
+  const signIn = useDemoSignIn()
+
+  return (
+    <div className="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-200">
+      <button
+        type="button"
+        onClick={() => signIn.mutate()}
+        disabled={signIn.isPending}
+        className="w-full rounded-lg bg-neutral-900 px-4 py-3 font-medium text-white hover:bg-neutral-700 disabled:cursor-wait disabled:opacity-60"
+      >
+        {signIn.isPending ? t('demo.starting') : t('demo.start')}
+      </button>
+      {signIn.isError && <ErrorMessage error={signIn.error} className="text-center" />}
+      <p className="text-center text-sm text-neutral-500">{t('demo.startNote')}</p>
+    </div>
   )
 }

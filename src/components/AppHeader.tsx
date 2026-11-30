@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSignOut } from '../shared/auth'
 import { useShopSettings } from '../shared/settings'
+import { isDemo } from '../shared/demo'
+import { DemoBanner } from './DemoBanner'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
 export function AppHeader({ badge, maxWidth }: { badge?: string; maxWidth: string }) {
@@ -21,6 +23,7 @@ export function AppHeader({ badge, maxWidth }: { badge?: string; maxWidth: strin
 
   return (
     <header className="border-b border-neutral-200 bg-white">
+      {isDemo && <DemoBanner />}
       <div className={`mx-auto flex h-14 items-center justify-between gap-3 px-4 ${maxWidth}`}>
         <div className="flex min-w-0 items-center gap-2">
           <span className="truncate text-lg font-semibold tracking-tight text-neutral-900">{shopName}</span>

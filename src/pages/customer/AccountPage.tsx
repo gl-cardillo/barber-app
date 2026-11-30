@@ -65,10 +65,12 @@ function ProfileForm({ profile }: { profile: Profile }) {
       }}
     >
       <div className="space-y-4 rounded-xl bg-white p-4 ring-1 ring-neutral-200">
-        <div>
-          <p className="text-sm font-medium text-neutral-700">{t('account.email')}</p>
-          <p className="mt-1 text-neutral-900">{profile.email}</p>
-        </div>
+        {profile.email && (
+          <div>
+            <p className="text-sm font-medium text-neutral-700">{t('account.email')}</p>
+            <p className="mt-1 text-neutral-900">{profile.email}</p>
+          </div>
+        )}
         <div>
           <label htmlFor="account-name" className="text-sm font-medium text-neutral-700">
             {t('onboarding.nameLabel')}

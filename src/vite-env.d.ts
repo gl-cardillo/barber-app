@@ -6,6 +6,7 @@ interface ImportMetaEnv {
   readonly VITE_DEFAULT_LANGUAGE?: 'it' | 'en'
   readonly VITE_APP_NAME?: string
   readonly VITE_APP_SHORT_NAME?: string
+  readonly VITE_DEMO?: 'true' | 'false'
 }
 
 interface ImportMeta {

@@ -300,6 +300,15 @@ const en: Translations = {
     visibleHint: 'Customers can see this information.',
     saved: 'Details saved.',
   },
+  demo: {
+    label: 'Demo',
+    viewingAs: 'viewing the app as {{role}}',
+    switchToBarber: 'Switch to barber view',
+    switchToCustomer: 'Switch to customer view',
+    start: 'Try the demo',
+    starting: 'Starting…',
+    startNote: 'No sign-up. You get a temporary account with fake data and can switch between the customer and barber view at any time.',
+  },
   roles: {
     customer: 'Customer',
     barber: 'Barber',

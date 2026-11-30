@@ -298,6 +298,15 @@ const it = {
     visibleHint: 'Queste informazioni sono visibili ai clienti.',
     saved: 'Dati salvati.',
   },
+  demo: {
+    label: 'Demo',
+    viewingAs: 'stai vedendo l’app come {{role}}',
+    switchToBarber: 'Passa alla vista barbiere',
+    switchToCustomer: 'Passa alla vista cliente',
+    start: 'Prova la demo',
+    starting: 'Avvio…',
+    startNote: 'Nessuna registrazione. Ricevi un account temporaneo con dati finti e puoi passare dalla vista cliente a quella del barbiere quando vuoi.',
+  },
   roles: {
     customer: 'Cliente',
     barber: 'Barbiere',

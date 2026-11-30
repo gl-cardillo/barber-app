@@ -51,3 +51,32 @@ Secrets: only the anon key goes in the app. The service-role key, database passw
 Env vars are baked in at build time, so redeploy after changing them.
 
 Several deployments (for example a separate English one) are separate Vercel projects pointing at the same repository, each with its own env vars and, if needed, its own Supabase project.
+
+## Demo deployment
+
+The demo runs the same code against a separate Supabase project full of fake data. Visitors click **Try the demo**, get a temporary anonymous account (no Google sign-in) and can switch between the customer and barber view from a banner at the top.
+
+Never point the demo at the live database: `supabase/demo/demo.sql` lets any visitor become the barber.
+
+1. Create a second Supabase project.
+2. Apply every file in `supabase/migrations` in order, then `supabase/demo/demo.sql`. The demo file:
+   - fills in a name and phone for new profiles, so visitors skip onboarding
+   - adds `demo_set_role`, used by the view switch
+   - adds `demo_reset`, which rebuilds the shop, services, hours and two weeks of fake appointments and removes anonymous accounts older than a day
+   - schedules `demo_reset` every night at 04:00 UTC with `pg_cron` and runs it once
+
+   If `create extension pg_cron` fails, enable **Integrations → Cron** in the dashboard and run the last two statements again. To refresh the data by hand, run `select public.demo_reset();` in the SQL Editor.
+3. **Authentication → Sign In / Providers**: turn on **Allow anonymous sign-ins**. Google is not needed. Consider enabling CAPTCHA (Authentication → Attack Protection) to limit abuse.
+4. **Authentication → URL Configuration**: set the Site URL to the demo's Vercel URL.
+5. Create a second Vercel project from the same repository with:
+
+   | Variable | Value |
+   | --- | --- |
+   | `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` | the demo project's values |
+   | `VITE_DEFAULT_LANGUAGE` | `en` |
+   | `VITE_APP_NAME` | e.g. `Barber App Demo` |
+   | `VITE_DEMO` | `true` |
+
+All visitors share the same fake shop, so changes made by one are visible to others until the nightly reset.
+
+To try the demo locally, put the demo project's URL and key in `.env.local` with `VITE_DEMO=true`.
