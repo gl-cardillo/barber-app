@@ -79,4 +79,12 @@ Never point the demo at the live database: `supabase/demo/demo.sql` lets any vis
 
 All visitors share the same fake shop, so changes made by one are visible to others until the nightly reset.
 
-To try the demo locally, put the demo project's URL and key in `.env.local` with `VITE_DEMO=true`.
+### Running the demo locally
+
+No cloud project needed: the Supabase CLI runs a local copy of Supabase in Docker, configured in `supabase/config.jsonc` (anonymous sign-ins on, seeding off).
+
+1. Start Docker Desktop.
+2. `npm run demo:db` starts local Supabase (applying `supabase/migrations`), loads `supabase/demo/demo.sql` and writes `.env.demo.local`. The first run downloads the Docker images and takes a few minutes.
+3. `npm run dev:demo` starts the app against it on http://localhost:5173. Your normal `.env.local` is left untouched, so `npm run dev` still uses the live project.
+
+`npm run demo:reset` reloads the fake data, `npm run demo:stop` shuts local Supabase down. The local Studio (database browser) is at http://localhost:54323.

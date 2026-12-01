@@ -1,10 +1,54 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import type { Tables } from './database.types'
+import { bookingsKey } from './bookings'
 import { useSupabase } from './supabase'
 
 export type CustomerSummary = Pick<Tables<'profiles'>, 'id' | 'full_name' | 'phone' | 'email'>
 
 export const customersKey = ['customers'] as const
+
+export type CustomerStats = CustomerSummary & {
+  created_at: string
+  visits: number
+  no_shows: number
+  cancellations: number
+  last_visit: string | null
+  next_booking: string | null
+}
+
+// stats change with every booking, so they live under the bookings key and refresh with it
+export function useCustomerStats() {
+  const supabase = useSupabase()
+
+  return useQuery({
+    queryKey: [...bookingsKey, 'customers'],
+    queryFn: async (): Promise<CustomerStats[]> => {
+      const { data, error } = await supabase.rpc('barber_customers')
+      if (error) throw error
+      return data as CustomerStats[]
+    },
+  })
+}
+
+export function useCustomer(id: string | undefined) {
+  const supabase = useSupabase()
+
+  return useQuery({
+    queryKey: [...customersKey, 'detail', id],
+    enabled: !!id,
+    queryFn: async (): Promise<CustomerSummary | null> => {
+      if (!id) return null
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id, full_name, phone, email')
+        .eq('id', id)
+        .eq('role', 'customer')
+        .maybeSingle()
+      if (error) throw error
+      return data
+    },
+  })
+}
 
 export function useCustomerSearch(query: string) {
   const supabase = useSupabase()

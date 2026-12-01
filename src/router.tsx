@@ -73,6 +73,14 @@ export const router = createBrowserRouter([
                       { path: '/barber/time-off/new', lazy: page(() => import('./pages/barber/NewTimeOffPage'), 'NewTimeOffPage') },
                       { path: '/barber/manage', lazy: page(() => import('./pages/barber/manage/ManagePage'), 'ManagePage') },
                       {
+                        path: '/barber/manage/customers',
+                        lazy: page(() => import('./pages/barber/manage/CustomersPage'), 'CustomersPage'),
+                      },
+                      {
+                        path: '/barber/manage/customers/:customerId',
+                        lazy: page(() => import('./pages/barber/manage/CustomerPage'), 'CustomerPage'),
+                      },
+                      {
                         path: '/barber/manage/services',
                         lazy: page(() => import('./pages/barber/manage/ServicesPage'), 'ServicesPage'),
                       },

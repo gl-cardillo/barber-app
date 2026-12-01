@@ -331,6 +331,21 @@ export type Database = {
         }
       }
       delete_my_account: { Args: never; Returns: undefined }
+      barber_customers: {
+        Args: never
+        Returns: {
+          cancellations: number
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          last_visit: string
+          next_booking: string
+          no_shows: number
+          phone: string
+          visits: number
+        }[]
+      }
       barber_set_working_hours: {
         Args: { p_hours: Json }
         Returns: {

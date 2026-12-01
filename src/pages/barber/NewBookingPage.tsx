@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useBarberCreateBooking } from '../../shared/agenda'
-import { useCustomerSearch, type CustomerSummary } from '../../shared/customers'
+import { useCustomer, useCustomerSearch, type CustomerSummary } from '../../shared/customers'
 import { normalizePhone } from '../../shared/phone'
 import { useAllServices } from '../../shared/services'
 import { useShopSettings } from '../../shared/settings'
@@ -19,18 +19,35 @@ const QUARTER_HOUR = 15 * 60_000
 export function NewBookingPage() {
   const settings = useShopSettings()
   const [searchParams] = useSearchParams()
+  const customerId = searchParams.get('customer') ?? undefined
+  const preset = useCustomer(customerId)
 
-  if (settings.error) return <ErrorMessage error={settings.error} />
-  if (!settings.data) {
+  const error = settings.error ?? preset.error
+  if (error) return <ErrorMessage error={error} />
+  if (!settings.data || (customerId && preset.isPending)) {
     return <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
   }
 
   const timeZone = settings.data.timezone
   const requested = searchParams.get('day')
-  return <NewBookingForm timeZone={timeZone} initialDay={isDayKey(requested) ? requested : todayKey(timeZone)} />
+  return (
+    <NewBookingForm
+      timeZone={timeZone}
+      initialDay={isDayKey(requested) ? requested : todayKey(timeZone)}
+      initialCustomer={preset.data ?? null}
+    />
+  )
 }
 
-function NewBookingForm({ timeZone, initialDay }: { timeZone: string; initialDay: string }) {
+function NewBookingForm({
+  timeZone,
+  initialDay,
+  initialCustomer,
+}: {
+  timeZone: string
+  initialDay: string
+  initialCustomer: CustomerSummary | null
+}) {
   const { t, i18n } = useTranslation()
   const locale = dateLocale(i18n.resolvedLanguage)
   const navigate = useNavigate()
@@ -42,10 +59,10 @@ function NewBookingForm({ timeZone, initialDay }: { timeZone: string; initialDay
   const [serviceInput, setServiceInput] = useState<string | null>(null)
   const [day, setDay] = useState(initialDay)
   const [timeInput, setTimeInput] = useState<string | null>(null)
-  const [mode, setMode] = useState<'guest' | 'customer'>('guest')
+  const [mode, setMode] = useState<'guest' | 'customer'>(initialCustomer ? 'customer' : 'guest')
   const [guestName, setGuestName] = useState('')
   const [guestPhone, setGuestPhone] = useState('')
-  const [customer, setCustomer] = useState<CustomerSummary | null>(null)
+  const [customer, setCustomer] = useState(initialCustomer)
   const [notes, setNotes] = useState('')
 
   const options = services.data ?? []
@@ -68,7 +85,9 @@ function NewBookingForm({ timeZone, initialDay }: { timeZone: string; initialDay
   const phone = guestPhone.trim() ? normalizePhone(guestPhone) : undefined
   const phoneInvalid = phone === null
   const who = mode === 'customer' ? !!customer : !!guestName.trim() && !phoneInvalid
-  const backTo = `/barber?day=${isDayKey(day) ? day : initialDay}`
+  const backTo = initialCustomer
+    ? `/barber/manage/customers/${initialCustomer.id}`
+    : `/barber?day=${isDayKey(day) ? day : initialDay}`
 
   return (
     <>

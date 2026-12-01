@@ -1,9 +1,3 @@
-create policy "settings: public read" on public.settings
-  for select to anon using (true);
-
-grant select on public.settings to anon;
-
-
 create function public.delete_my_account()
 returns void
 language plpgsql security definer set search_path = ''

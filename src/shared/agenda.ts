@@ -71,6 +71,25 @@ export function useBookedBetween(startsAt: string | null, endsAt: string | null)
   })
 }
 
+export function useCustomerBookings(customerId: string | undefined) {
+  const supabase = useSupabase()
+
+  return useQuery({
+    queryKey: [...bookingsKey, 'customer', customerId],
+    enabled: !!customerId,
+    queryFn: async (): Promise<AgendaBooking[]> => {
+      if (!customerId) return []
+      const { data, error } = await supabase
+        .from('bookings')
+        .select(agendaSelect)
+        .eq('customer_id', customerId)
+        .order('starts_at', { ascending: false })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
 export const agendaWeekKey = (weekStart: DayKey) => [...bookingsKey, 'week', weekStart] as const
 
 export function useWeekCounts(weekStart: DayKey, timeZone: string | undefined) {

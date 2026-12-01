@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
-import { useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { customerName, customerPhone, useAgendaBooking, type AgendaBooking } from '../../shared/agenda'
 import { displayStatus } from '../../shared/bookingStatus'
 import { formatPrice } from '../../shared/money'
-import { whatsAppUrl } from '../../shared/phone'
 import { useShopSettings } from '../../shared/settings'
 import { dateLocale, dayKeyOf, formatDateTime, formatTime } from '../../shared/time'
 import { useNow } from '../../shared/useNow'
 import { BookingStepHeader } from '../../components/BookingStepHeader'
+import { ContactCard } from '../../components/ContactCard'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { statusStyles } from '../../components/statusStyles'
 import { BarberBookingActions } from './BarberBookingActions'
@@ -53,7 +53,16 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
         >
           {inProgress ? t('agenda.inProgress') : t(`agenda.status.${status}`)}
         </span>
-        {!booking.customer_id && <span className="text-sm text-neutral-500">{t('agenda.walkIn')}</span>}
+        {booking.customer_id ? (
+          <Link
+            to={`/barber/manage/customers/${booking.customer_id}`}
+            className="text-sm font-medium text-neutral-700 underline underline-offset-2 hover:text-neutral-900"
+          >
+            {t('customers.viewCustomer')}
+          </Link>
+        ) : (
+          <span className="text-sm text-neutral-500">{t('agenda.walkIn')}</span>
+        )}
       </div>
 
       {showNotice && (
@@ -65,37 +74,7 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
       <div className="space-y-4">
         <BarberBookingActions booking={booking} now={now} />
 
-        <section className="rounded-xl bg-white p-4 ring-1 ring-neutral-200">
-          <h2 className="text-sm font-medium text-neutral-500">{t('agenda.contact')}</h2>
-          {phone ? (
-            <>
-              <p className="mt-1 text-lg font-medium text-neutral-900 tabular-nums">{phone}</p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <a
-                  href={`tel:${phone}`}
-                  className="rounded-lg bg-neutral-900 px-4 py-2.5 text-center font-medium text-white hover:bg-neutral-700"
-                >
-                  {t('agenda.call')}
-                </a>
-                <a
-                  href={whatsAppUrl(phone)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-lg border border-neutral-300 px-4 py-2.5 text-center font-medium text-neutral-900 hover:bg-neutral-50"
-                >
-                  {t('agenda.whatsApp')}
-                </a>
-              </div>
-            </>
-          ) : (
-            <p className="mt-1 text-neutral-600">{t('agenda.noPhone')}</p>
-          )}
-          {email && (
-            <a href={`mailto:${email}`} className="mt-3 block truncate text-sm text-neutral-600 underline underline-offset-2">
-              {email}
-            </a>
-          )}
-        </section>
+        <ContactCard phone={phone} email={email} />
 
         <section className="rounded-xl bg-white p-4 ring-1 ring-neutral-200">
           <h2 className="text-sm font-medium text-neutral-500">{t('agenda.appointment')}</h2>

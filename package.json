@@ -8,7 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "db:types": "npx supabase gen types typescript --remote=mpypjmkphwcbkdjtraej --schema public > src/shared/database.types.ts",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "demo:db": "supabase start && node scripts/demo-setup.mjs",
+    "demo:reset": "node scripts/demo-setup.mjs",
+    "demo:stop": "supabase stop",
+    "dev:demo": "vite --mode demo"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
@@ -28,6 +32,7 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
+    "supabase": "^3.4.0",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.2",
     "vite": "^8.3.0",
