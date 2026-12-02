@@ -334,6 +334,7 @@ export type Database = {
         }
       }
       delete_my_account: { Args: never; Returns: undefined }
+      barber_stats: { Args: { p_from: string; p_to: string }; Returns: Json }
       barber_set_customer_blocked: {
         Args: { p_blocked: boolean; p_customer_id: string }
         Returns: {
