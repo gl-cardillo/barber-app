@@ -6,6 +6,7 @@ export function ManagePage() {
   const { t } = useTranslation()
 
   const sections = [
+    { to: '/barber/manage/stats', title: t('stats.title'), text: t('stats.text') },
     { to: '/barber/manage/customers', title: t('customers.title'), text: t('customers.text') },
     { to: '/barber/manage/services', title: t('manage.services'), text: t('manage.servicesText') },
     { to: '/barber/manage/hours', title: t('manage.hours'), text: t('manage.hoursText') },
