@@ -1,14 +1,16 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Tables } from './database.types'
 import { bookingsKey } from './bookings'
 import { useSupabase } from './supabase'
 
 export type CustomerSummary = Pick<Tables<'profiles'>, 'id' | 'full_name' | 'phone' | 'email'>
+export type CustomerDetail = CustomerSummary & Pick<Tables<'profiles'>, 'blocked_at'>
 
 export const customersKey = ['customers'] as const
 
 export type CustomerStats = CustomerSummary & {
   created_at: string
+  blocked_at: string | null
   visits: number
   no_shows: number
   cancellations: number
@@ -30,17 +32,38 @@ export function useCustomerStats() {
   })
 }
 
+export function useSetCustomerBlocked() {
+  const supabase = useSupabase()
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async (input: { customerId: string; blocked: boolean }) => {
+      const { data, error } = await supabase.rpc('barber_set_customer_blocked', {
+        p_customer_id: input.customerId,
+        p_blocked: input.blocked,
+      })
+      if (error) throw error
+      return data
+    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: customersKey }),
+        queryClient.invalidateQueries({ queryKey: [...bookingsKey, 'customers'] }),
+      ]),
+  })
+}
+
 export function useCustomer(id: string | undefined) {
   const supabase = useSupabase()
 
   return useQuery({
     queryKey: [...customersKey, 'detail', id],
     enabled: !!id,
-    queryFn: async (): Promise<CustomerSummary | null> => {
+    queryFn: async (): Promise<CustomerDetail | null> => {
       if (!id) return null
       const { data, error } = await supabase
         .from('profiles')
-        .select('id, full_name, phone, email')
+        .select('id, full_name, phone, email, blocked_at')
         .eq('id', id)
         .eq('role', 'customer')
         .maybeSingle()

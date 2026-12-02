@@ -114,6 +114,11 @@ function CustomerRow({ customer, timeZone }: { customer: CustomerStats; timeZone
             ` · ${t('customers.next', { when: formatDateTime(customer.next_booking, 'd MMM HH:mm', timeZone, locale) })}`}
         </p>
       </div>
+      {customer.blocked_at && (
+        <span className="shrink-0 rounded-md bg-red-100 px-2 py-0.5 text-xs font-medium text-red-800">
+          {t('customers.blockedBadge')}
+        </span>
+      )}
       <ChevronIcon className="size-5 shrink-0 text-neutral-400" />
     </Link>
   )

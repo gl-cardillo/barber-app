@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useActiveServices, type Service } from '../../shared/services'
 import { formatPrice } from '../../shared/money'
+import { useProfile } from '../../shared/profile'
+import { BlockedNotice } from '../../components/BlockedNotice'
 import { BookingStepHeader } from '../../components/BookingStepHeader'
 import { ChevronIcon } from '../../components/ChevronIcon'
 import { ErrorMessage } from '../../components/ErrorMessage'
@@ -9,6 +11,16 @@ import { ErrorMessage } from '../../components/ErrorMessage'
 export function ChooseServicePage() {
   const { t } = useTranslation()
   const services = useActiveServices()
+  const blocked = !!useProfile().data?.blocked_at
+
+  if (blocked) {
+    return (
+      <>
+        <BookingStepHeader title={t('booking.chooseService')} backTo="/app" />
+        <BlockedNotice />
+      </>
+    )
+  }
 
   return (
     <>

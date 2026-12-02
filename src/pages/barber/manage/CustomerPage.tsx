@@ -1,8 +1,9 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useCustomerBookings, type AgendaBooking } from '../../../shared/agenda'
 import { displayStatus } from '../../../shared/bookingStatus'
-import { useCustomer, useCustomerStats } from '../../../shared/customers'
+import { useCustomer, useCustomerStats, useSetCustomerBlocked, type CustomerDetail } from '../../../shared/customers'
 import { useShopSettings } from '../../../shared/settings'
 import { dateLocale, formatDateTime } from '../../../shared/time'
 import { useNow } from '../../../shared/useNow'
@@ -61,6 +62,8 @@ export function CustomerPage() {
           </dl>
         )}
 
+        <BlockSection customer={customer.data} timeZone={timeZone} />
+
         <section>
           <h2 className="px-1 text-sm font-medium text-neutral-500">{t('customers.history')}</h2>
           {!bookings.data ? (
@@ -81,6 +84,74 @@ export function CustomerPage() {
         </section>
       </div>
     </>
+  )
+}
+
+function BlockSection({ customer, timeZone }: { customer: CustomerDetail; timeZone: string }) {
+  const { t, i18n } = useTranslation()
+  const locale = dateLocale(i18n.resolvedLanguage)
+  const setBlocked = useSetCustomerBlocked()
+  const [confirming, setConfirming] = useState(false)
+  const blocked = !!customer.blocked_at
+
+  const toggle = (next: boolean) =>
+    setBlocked.mutate({ customerId: customer.id, blocked: next }, { onSuccess: () => setConfirming(false) })
+
+  return (
+    <section
+      className={`rounded-xl p-4 ring-1 ${blocked ? 'bg-red-50 ring-red-200' : 'bg-white ring-neutral-200'}`}
+    >
+      <h2 className="text-sm font-medium text-neutral-500">{t('customers.onlineBooking')}</h2>
+      {blocked && customer.blocked_at ? (
+        <>
+          <p className="mt-1 font-medium text-red-800">
+            {t('customers.blockedSince', { when: formatDateTime(customer.blocked_at, 'd MMM yyyy', timeZone, locale) })}
+          </p>
+          <p className="mt-1 text-sm text-neutral-700">{t('customers.blockedText')}</p>
+          <button
+            type="button"
+            onClick={() => toggle(false)}
+            disabled={setBlocked.isPending}
+            className="mt-3 rounded-lg bg-white px-3 py-2 text-sm font-medium text-neutral-900 ring-1 ring-neutral-300 hover:ring-neutral-500 disabled:opacity-60"
+          >
+            {t('customers.unblock')}
+          </button>
+        </>
+      ) : confirming ? (
+        <>
+          <p className="mt-1 text-sm text-neutral-700">{t('customers.blockConfirm')}</p>
+          <div className="mt-3 flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => setConfirming(false)}
+              className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 ring-1 ring-neutral-200 hover:ring-neutral-400"
+            >
+              {t('bookings.keep')}
+            </button>
+            <button
+              type="button"
+              onClick={() => toggle(true)}
+              disabled={setBlocked.isPending}
+              className="rounded-lg bg-red-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-red-800 disabled:opacity-60"
+            >
+              {t('customers.blockYes')}
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="mt-1 text-sm text-neutral-700">{t('customers.allowedText')}</p>
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="mt-3 text-sm font-medium text-red-700 underline underline-offset-2 hover:text-red-900"
+          >
+            {t('customers.block')}
+          </button>
+        </>
+      )}
+      {setBlocked.isError && <ErrorMessage error={setBlocked.error} className="mt-2" />}
+    </section>
   )
 }
 

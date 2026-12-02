@@ -79,6 +79,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          blocked_at: string | null
           created_at: string
           email: string | null
           full_name: string | null
@@ -87,6 +88,7 @@ export type Database = {
           role: Database["public"]["Enums"]["user_role"]
         }
         Insert: {
+          blocked_at?: string | null
           created_at?: string
           email?: string | null
           full_name?: string | null
@@ -95,6 +97,7 @@ export type Database = {
           role?: Database["public"]["Enums"]["user_role"]
         }
         Update: {
+          blocked_at?: string | null
           created_at?: string
           email?: string | null
           full_name?: string | null
@@ -331,9 +334,28 @@ export type Database = {
         }
       }
       delete_my_account: { Args: never; Returns: undefined }
+      barber_set_customer_blocked: {
+        Args: { p_blocked: boolean; p_customer_id: string }
+        Returns: {
+          blocked_at: string | null
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          role: Database["public"]["Enums"]["user_role"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       barber_customers: {
         Args: never
         Returns: {
+          blocked_at: string
           cancellations: number
           created_at: string
           email: string

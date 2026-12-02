@@ -13,6 +13,8 @@ export const ERROR_CODES = [
   'SERVICE_IN_USE',
   'HOURS_INVALID',
   'HOURS_OVERLAP',
+  'CUSTOMER_BLOCKED',
+  'CUSTOMER_NOT_FOUND',
 ] as const
 
 export type ErrorCode = (typeof ERROR_CODES)[number] | 'generic'

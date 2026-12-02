@@ -3,7 +3,9 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useMyBookings, useRescheduleBooking } from '../../shared/bookings'
 import { canCustomerChange } from '../../shared/bookingStatus'
+import { useProfile } from '../../shared/profile'
 import { useShopSettings } from '../../shared/settings'
+import { BlockedNotice } from '../../components/BlockedNotice'
 import type { Slot } from '../../shared/slots'
 import { dateLocale, formatDateTime, formatTime } from '../../shared/time'
 import { BookingStepHeader } from '../../components/BookingStepHeader'
@@ -19,10 +21,19 @@ export function RescheduleBookingPage() {
   const settings = useShopSettings()
   const reschedule = useRescheduleBooking()
   const [selected, setSelected] = useState<Slot | null>(null)
+  const blocked = !!useProfile().data?.blocked_at
 
   const error = bookings.error ?? settings.error
   if (error) return <ErrorMessage error={error} />
   if (!bookings.data || !settings.data) return null
+  if (blocked) {
+    return (
+      <>
+        <BookingStepHeader title={t('bookings.changeTimeTitle')} backTo="/app/bookings" />
+        <BlockedNotice />
+      </>
+    )
+  }
 
   const booking = bookings.data.find((item) => item.id === bookingId)
   if (!booking || !canCustomerChange(booking, settings.data.cancel_notice_minutes)) {
