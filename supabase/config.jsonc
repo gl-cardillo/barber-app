@@ -465,6 +465,13 @@
     // },
   },
 
+  // called by pg_cron with a shared secret header instead of a user jwt
+  "functions": {
+    "send-notifications": {
+      "verify_jwt": false
+    }
+  },
+
   "analytics": {
     "enabled": true,
     "port": 54327,

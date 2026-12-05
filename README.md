@@ -31,6 +31,31 @@ After changing the schema, regenerate the TypeScript types with `npm run db:type
 
 Secrets: only the anon key goes in the app. The service-role key, database password and CLI token never belong in the repo, in env files committed to git, or in Vercel env vars for this app.
 
+## Email notifications
+
+Booking changes and day-before reminders are queued in `public.notifications` by the database and sent by the `send-notifications` Edge Function through [Resend](https://resend.com). pg_cron calls the function once a minute when something is waiting; failed emails are retried up to five times, and entries older than 90 days are purged.
+
+1. In Resend, verify a domain you own (without one Resend only delivers to your own address) and create an API key with sending access.
+2. Deploy the function: `npx supabase functions deploy send-notifications --no-verify-jwt`.
+3. Set its secrets, typing the values in your own terminal or in **Edge Functions → Secrets** in the dashboard:
+
+   | Secret | Value |
+   | --- | --- |
+   | `RESEND_API_KEY` | the Resend API key |
+   | `NOTIFY_FROM` | sender, e.g. `Barber Shop <prenotazioni@your-domain.it>` |
+   | `NOTIFY_SECRET` | a long random string, e.g. from `openssl rand -hex 32` |
+   | `APP_URL` | the production URL, used for the link in each email |
+   | `DEFAULT_LANGUAGE` | `it` or `en` |
+
+4. In the SQL Editor, store the function URL and the same secret in Vault so pg_cron can call it:
+
+   ```sql
+   select vault.create_secret('https://<project-ref>.supabase.co/functions/v1/send-notifications', 'notify_function_url');
+   select vault.create_secret('<the NOTIFY_SECRET value>', 'notify_secret');
+   ```
+
+Nothing is sent until both Vault secrets exist, and anything queued more than a day before the first successful run is skipped rather than sent late. `select kind, attempts, sent_at, last_error from public.notifications order by created_at desc` shows what happened to each one. Setting `NOTIFY_DRY_RUN=true` on the function logs emails instead of sending them.
+
 ## Deploying on Vercel
 
 `vercel.json` sets the build, SPA rewrites and cache headers (hashed assets cached for a year, `index.html` and the service worker always revalidated).
