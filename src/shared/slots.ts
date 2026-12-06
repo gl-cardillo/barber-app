@@ -7,11 +7,12 @@ export type Slot = Database['public']['Functions']['get_available_slots']['Retur
 
 export const slotsKey = ['slots'] as const
 
-export function useAvailableSlots(serviceId: string | undefined, from: DayKey, to: DayKey) {
+// excludeBookingId frees that booking's own time, for moving it
+export function useAvailableSlots(serviceId: string | undefined, from: DayKey, to: DayKey, excludeBookingId?: string) {
   const supabase = useSupabase()
 
   return useQuery({
-    queryKey: [...slotsKey, serviceId, from, to],
+    queryKey: [...slotsKey, serviceId, from, to, excludeBookingId],
     enabled: !!serviceId,
     staleTime: 15_000,
     queryFn: async () => {
@@ -20,6 +21,7 @@ export function useAvailableSlots(serviceId: string | undefined, from: DayKey, t
         p_service_id: serviceId,
         p_from: from,
         p_to: to,
+        p_exclude_booking: excludeBookingId,
       })
       if (error) throw error
       return data

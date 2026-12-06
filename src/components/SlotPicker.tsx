@@ -19,17 +19,18 @@ type Props = {
   timeZone: string
   windowDays: number
   selectedStart?: string
+  excludeBookingId?: string
   onSelect: (slot: Slot) => void
 }
 
-export function SlotPicker({ serviceId, timeZone, windowDays, selectedStart, onSelect }: Props) {
+export function SlotPicker({ serviceId, timeZone, windowDays, selectedStart, excludeBookingId, onSelect }: Props) {
   const { t, i18n } = useTranslation()
   const locale = dateLocale(i18n.resolvedLanguage)
   const [searchParams, setSearchParams] = useSearchParams()
 
   const from = todayKey(timeZone)
   const to = addDaysToKey(from, windowDays)
-  const slots = useAvailableSlots(serviceId, from, to)
+  const slots = useAvailableSlots(serviceId, from, to, excludeBookingId)
 
   const days = useMemo(() => dayKeysBetween(from, to), [from, to])
   const byDay = useMemo(() => groupSlotsByDay(slots.data ?? [], timeZone), [slots.data, timeZone])

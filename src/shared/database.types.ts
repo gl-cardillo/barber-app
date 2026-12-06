@@ -454,7 +454,12 @@ export type Database = {
         }[]
       }
       get_available_slots: {
-        Args: { p_from: string; p_service_id: string; p_to: string }
+        Args: {
+          p_exclude_booking?: string
+          p_from: string
+          p_service_id: string
+          p_to: string
+        }
         Returns: {
           slot_end: string
           slot_start: string

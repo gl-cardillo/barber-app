@@ -65,6 +65,7 @@ export function RescheduleBookingPage() {
         timeZone={timeZone}
         windowDays={settings.data.booking_window_days}
         selectedStart={selected?.slot_start}
+        excludeBookingId={booking.id}
         onSelect={(slot) => {
           reschedule.reset()
           setSelected(slot)
