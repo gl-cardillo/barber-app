@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { useSession } from '../shared/auth'
-import { isProfileComplete, useProfile } from '../shared/profile'
+import { isProfileComplete, useProfile, useSyncProfileLanguage } from '../shared/profile'
 import type { Enums } from '../shared/database.types'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { homePath } from './paths'
@@ -19,6 +19,7 @@ export function RequireSession() {
 
 export function RequireOnboarded() {
   const profile = useProfile()
+  useSyncProfileLanguage(profile.data)
 
   if (profile.isError) return <ErrorMessage error={profile.error} className="p-4 text-center" />
   if (!profile.data) return null

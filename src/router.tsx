@@ -102,6 +102,10 @@ export const router = createBrowserRouter([
                       },
                       { path: '/barber/manage/rules', lazy: page(() => import('./pages/barber/manage/RulesPage'), 'RulesPage') },
                       { path: '/barber/manage/shop', lazy: page(() => import('./pages/barber/manage/ShopInfoPage'), 'ShopInfoPage') },
+                      {
+                        path: '/barber/manage/notifications',
+                        lazy: page(() => import('./pages/barber/manage/NotificationsPage'), 'NotificationsPage'),
+                      },
                       { path: '/barber/manage/stats', lazy: page(() => import('./pages/barber/manage/StatsPage'), 'StatsPage') },
                     ],
                   },

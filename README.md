@@ -54,6 +54,8 @@ Booking changes and day-before reminders are queued in `public.notifications` by
    select vault.create_secret('<the NOTIFY_SECRET value>', 'notify_secret');
    ```
 
+The barber chooses the alert address and can turn alerts off under **Gestione → Notifiche**; customers can turn their emails off in **Profilo**. Each email is written in the language the person last used in the app, or `DEFAULT_LANGUAGE` if they never signed in after this was added.
+
 Nothing is sent until both Vault secrets exist, and anything queued more than a day before the first successful run is skipped rather than sent late. `select kind, attempts, sent_at, last_error from public.notifications order by created_at desc` shows what happened to each one. Setting `NOTIFY_DRY_RUN=true` on the function logs emails instead of sending them.
 
 ## Deploying on Vercel

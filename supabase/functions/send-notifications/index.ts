@@ -69,11 +69,24 @@ Deno.serve(async (req) => {
 
 const maxAgeMs = 24 * 60 * 60 * 1000
 
+type Recipient = {
+  email: string | null
+  full_name: string | null
+  language: string | null
+  email_notifications: boolean
+  notification_email: string | null
+}
+
+const recipientColumns = 'email, full_name, language, email_notifications, notification_email'
+
 async function deliver(row: Notification, shop: Shop): Promise<Outcome> {
   if (Date.now() - new Date(row.created_at).getTime() > maxAgeMs) return { status: 'skipped', reason: 'too old' }
 
   const recipient = row.recipient_id ? await customer(row.recipient_id) : await barber()
-  if (!recipient?.email) return { status: 'skipped', reason: 'no recipient email' }
+  if (!recipient) return { status: 'skipped', reason: 'no recipient' }
+  if (!recipient.email_notifications) return { status: 'skipped', reason: 'turned off' }
+  const to = recipient.notification_email ?? recipient.email
+  if (!to) return { status: 'skipped', reason: 'no recipient email' }
 
   // a reminder may have been queued before the booking was moved or cancelled
   if (row.kind === 'reminder') {
@@ -104,28 +117,30 @@ async function deliver(row: Notification, shop: Shop): Promise<Outcome> {
   const email = render({
     kind: row.kind,
     payload: row.payload,
-    lang: defaultLang,
+    lang: recipient.language === 'en' || recipient.language === 'it' ? recipient.language : defaultLang,
     shop,
     recipientName: recipient.full_name,
     link,
   })
 
-  await send(row.id, recipient.email, email)
+  await send(row.id, to, email)
   return { status: 'sent' }
 }
 
-async function customer(id: string) {
-  const { data, error } = await supabase.from('profiles').select('email, full_name').eq('id', id).maybeSingle()
+async function customer(id: string): Promise<Recipient | null> {
+  const { data, error } = await supabase.from('profiles').select(recipientColumns).eq('id', id).maybeSingle()
   if (error) throw error
   return data
 }
 
-async function barber() {
+// the first barber with an address, preferring one set on the notifications page
+async function barber(): Promise<Recipient | null> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('email, full_name')
+    .select(recipientColumns)
     .eq('role', 'barber')
-    .not('email', 'is', null)
+    .or('notification_email.not.is.null,email.not.is.null')
+    .order('notification_email', { nullsFirst: false })
     .order('created_at')
     .limit(1)
     .maybeSingle()

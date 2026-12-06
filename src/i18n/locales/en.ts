@@ -109,6 +109,8 @@ const en: Translations = {
     deleteYes: 'Yes, delete',
     deleting: 'Deleting…',
     deleted: 'Your account has been deleted.',
+    emails: 'Booking emails',
+    emailsText: 'Confirmations, changes and a reminder the day before, sent to {{email}}.',
   },
   privacy: {
     title: 'Privacy policy',
@@ -369,6 +371,19 @@ const en: Translations = {
     colWeekday: 'Day',
     colHour: 'Hour',
     colCount: 'Appointments',
+  },
+  notifications: {
+    title: 'Notifications',
+    text: 'Email alerts for new, moved and cancelled bookings',
+    alerts: 'Email me about customer bookings',
+    alertsText: 'When a customer books, moves or cancels an appointment from the app.',
+    address: 'Send alerts to',
+    addressHint: 'Leave empty to use {{email}}.',
+    addressHintNoLogin: 'The address that receives the alerts.',
+    addressInvalid: 'Enter a valid email address.',
+    customersHint: 'Customers get their own confirmations, changes and reminders, and can turn them off in their profile.',
+    noRecipient: 'Add an address, otherwise alerts have nowhere to go.',
+    saved: 'Notification settings saved.',
   },
   demo: {
     label: 'Demo',

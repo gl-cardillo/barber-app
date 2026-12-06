@@ -1,14 +1,19 @@
+import { useEffect, useRef } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
 import type { Tables, TablesUpdate } from './database.types'
 import { useSession } from './auth'
 import { useSupabase } from './supabase'
 
 export type Profile = Tables<'profiles'>
-export type ProfileUpdate = Pick<TablesUpdate<'profiles'>, 'full_name' | 'phone'>
+export type ProfileUpdate = Pick<
+  TablesUpdate<'profiles'>,
+  'full_name' | 'phone' | 'email_notifications' | 'language' | 'notification_email'
+>
 
 export const isProfileComplete = (profile: Profile) => !!profile.phone?.trim()
 
-export const profileKey =(userId: string | undefined) => ['profile', userId] as const
+export const profileKey = (userId: string | undefined) => ['profile', userId] as const
 
 export function useProfile() {
   const supabase = useSupabase()
@@ -53,6 +58,20 @@ export function useUpdateProfile() {
       queryClient.setQueryData(profileKey(profile.id), profile)
     },
   })
+}
+
+// emails are written in the language the person last used in the app
+export function useSyncProfileLanguage(profile: Profile | undefined) {
+  const { i18n } = useTranslation()
+  const { mutate } = useUpdateProfile()
+  const attempted = useRef<string | null>(null)
+  const language = i18n.resolvedLanguage
+
+  useEffect(() => {
+    if (!profile || !language || profile.language === language || attempted.current === language) return
+    attempted.current = language
+    mutate({ language })
+  }, [profile, language, mutate])
 }
 
 export function useDeleteAccount() {

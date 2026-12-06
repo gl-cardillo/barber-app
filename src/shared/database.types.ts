@@ -82,8 +82,11 @@ export type Database = {
           blocked_at: string | null
           created_at: string
           email: string | null
+          email_notifications: boolean
           full_name: string | null
           id: string
+          language: string | null
+          notification_email: string | null
           phone: string | null
           role: Database["public"]["Enums"]["user_role"]
         }
@@ -91,8 +94,11 @@ export type Database = {
           blocked_at?: string | null
           created_at?: string
           email?: string | null
+          email_notifications?: boolean
           full_name?: string | null
           id: string
+          language?: string | null
+          notification_email?: string | null
           phone?: string | null
           role?: Database["public"]["Enums"]["user_role"]
         }
@@ -100,8 +106,11 @@ export type Database = {
           blocked_at?: string | null
           created_at?: string
           email?: string | null
+          email_notifications?: boolean
           full_name?: string | null
           id?: string
+          language?: string | null
+          notification_email?: string | null
           phone?: string | null
           role?: Database["public"]["Enums"]["user_role"]
         }

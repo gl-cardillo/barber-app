@@ -23,6 +23,7 @@ export function AccountPage() {
         ) : (
           <>
             <ProfileForm profile={profile.data} />
+            {profile.data.email && <EmailPreference profile={profile.data} />}
             <p className="mt-6 px-1 text-sm text-neutral-600">
               <Link to="/privacy" className="font-medium text-neutral-900 underline underline-offset-2">
                 {t('privacy.title')}
@@ -123,6 +124,31 @@ function ProfileForm({ profile }: { profile: Profile }) {
         {update.isPending ? t('onboarding.saving') : t('manage.save')}
       </button>
     </form>
+  )
+}
+
+function EmailPreference({ profile }: { profile: Profile }) {
+  const { t } = useTranslation()
+  const update = useUpdateProfile()
+  const checked = update.isPending ? !!update.variables.email_notifications : profile.email_notifications
+
+  return (
+    <section className="mt-6 rounded-xl bg-white p-4 ring-1 ring-neutral-200">
+      <label className="flex cursor-pointer items-start gap-3">
+        <input
+          type="checkbox"
+          checked={checked}
+          disabled={update.isPending}
+          onChange={(event) => update.mutate({ email_notifications: event.target.checked })}
+          className="mt-1 size-4 accent-neutral-900"
+        />
+        <span>
+          <span className="block font-medium text-neutral-900">{t('account.emails')}</span>
+          <span className="block text-sm text-neutral-600">{t('account.emailsText', { email: profile.email })}</span>
+        </span>
+      </label>
+      {update.isError && <ErrorMessage error={update.error} className="mt-2" />}
+    </section>
   )
 }
 

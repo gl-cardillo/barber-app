@@ -107,6 +107,8 @@ const it = {
     deleteYes: 'Sì, elimina',
     deleting: 'Eliminazione…',
     deleted: 'Il tuo account è stato eliminato.',
+    emails: 'Email sulle prenotazioni',
+    emailsText: 'Conferme, modifiche e un promemoria il giorno prima, inviati a {{email}}.',
   },
   privacy: {
     title: 'Informativa sulla privacy',
@@ -367,6 +369,19 @@ const it = {
     colWeekday: 'Giorno',
     colHour: 'Ora',
     colCount: 'Appuntamenti',
+  },
+  notifications: {
+    title: 'Notifiche',
+    text: 'Avvisi email per prenotazioni nuove, spostate e cancellate',
+    alerts: 'Avvisami via email delle prenotazioni',
+    alertsText: 'Quando un cliente prenota, sposta o cancella un appuntamento dall’app.',
+    address: 'Invia gli avvisi a',
+    addressHint: 'Lascia vuoto per usare {{email}}.',
+    addressHintNoLogin: 'L’indirizzo che riceve gli avvisi.',
+    addressInvalid: 'Inserisci un indirizzo email valido.',
+    customersHint: 'I clienti ricevono conferme, modifiche e promemoria e possono disattivarli dal loro profilo.',
+    noRecipient: 'Aggiungi un indirizzo, altrimenti gli avvisi non arrivano a nessuno.',
+    saved: 'Impostazioni delle notifiche salvate.',
   },
   demo: {
     label: 'Demo',

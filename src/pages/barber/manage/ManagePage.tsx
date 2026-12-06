@@ -13,6 +13,7 @@ export function ManagePage() {
     { to: '/barber/manage/time-off', title: t('manage.timeOff'), text: t('manage.timeOffText') },
     { to: '/barber/manage/rules', title: t('rules.title'), text: t('rules.text') },
     { to: '/barber/manage/shop', title: t('shopInfo.title'), text: t('shopInfo.text') },
+    { to: '/barber/manage/notifications', title: t('notifications.title'), text: t('notifications.text') },
   ]
 
   return (
