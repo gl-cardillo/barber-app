@@ -10,7 +10,7 @@ Built with Vite, React, TypeScript, Tailwind CSS, TanStack Query and Supabase (P
 2. Copy `.env.example` to `.env.local` and fill in the Supabase URL and anon key.
 3. `npm run dev`
 
-`npm run build` type-checks and builds, `npm run lint` runs oxlint, `npm run preview` serves the build (the service worker only runs there, not in dev).
+`npm run build` type-checks and builds, `npm run lint` runs oxlint, `npm test` runs the unit tests (Vitest, `src/**/*.test.ts`), `npm run preview` serves the build (the service worker only runs there, not in dev).
 
 ## Supabase setup
 
