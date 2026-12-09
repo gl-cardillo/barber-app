@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
+    "test:db": "supabase test db",
     "db:types": "npx supabase gen types typescript --remote=mpypjmkphwcbkdjtraej --schema public > src/shared/database.types.ts",
     "preview": "vite preview",
     "demo:db": "supabase start && node scripts/demo-setup.mjs",

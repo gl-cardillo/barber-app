@@ -1,0 +1,90 @@
+-- shared setup for the pgtap files; each file runs in a transaction that is rolled back
+create extension if not exists pgtap with schema extensions;
+
+create schema tests;
+grant usage on schema tests to anon, authenticated;
+
+create function tests.login(p_user uuid)
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);
+  perform set_config('role', 'authenticated', true);
+end;
+$$;
+
+create function tests.login_anon()
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('request.jwt.claims', '{"role":"anon"}', true);
+  perform set_config('role', 'anon', true);
+end;
+$$;
+
+create function tests.logout()
+returns void
+language plpgsql
+as $$
+begin
+  perform set_config('role', 'postgres', true);
+  perform set_config('request.jwt.claims', '', true);
+end;
+$$;
+
+-- a local time in the shop, p_days from today
+create function tests.at(p_days int, p_time text)
+returns timestamptz
+language sql stable
+as $$
+  select ((now() at time zone 'Europe/Rome')::date + p_days + p_time::time) at time zone 'Europe/Rome';
+$$;
+
+create function tests.day(p_days int)
+returns date
+language sql stable
+as $$
+  select (now() at time zone 'Europe/Rome')::date + p_days;
+$$;
+
+grant execute on all functions in schema tests to anon, authenticated;
+
+delete from public.notifications;
+delete from public.bookings;
+delete from public.time_off;
+delete from public.working_hours;
+
+update public.settings set
+  timezone = 'Europe/Rome',
+  slot_step_minutes = 15,
+  booking_window_days = 14,
+  min_notice_minutes = 60,
+  cancel_notice_minutes = 60,
+  max_upcoming_per_customer = 2;
+
+insert into public.working_hours (weekday, start_time, end_time)
+select weekday, '09:00', '19:00' from generate_series(0, 6) as weekday;
+
+insert into public.services (id, name, duration_minutes, price_cents, active) values
+  ('00000000-0000-0000-0000-00000000c001', 'Test cut', 30, 2000, true),
+  ('00000000-0000-0000-0000-00000000c002', 'Hidden cut', 30, 2000, false);
+
+insert into auth.users (id, email) values
+  ('00000000-0000-0000-0000-0000000000b1', 'barber@example.com'),
+  ('00000000-0000-0000-0000-0000000000a1', 'alice@example.com'),
+  ('00000000-0000-0000-0000-0000000000a2', 'bruno@example.com'),
+  ('00000000-0000-0000-0000-0000000000a3', 'nophone@example.com');
+
+update public.profiles set role = 'barber', phone = '+390200000001' where id = '00000000-0000-0000-0000-0000000000b1';
+update public.profiles set full_name = 'Alice', phone = '+393330000001' where id = '00000000-0000-0000-0000-0000000000a1';
+update public.profiles set full_name = 'Bruno', phone = '+393330000002' where id = '00000000-0000-0000-0000-0000000000a2';
+update public.profiles set full_name = 'No Phone', phone = null where id = '00000000-0000-0000-0000-0000000000a3';
+
+\set barber   '\'00000000-0000-0000-0000-0000000000b1\''
+\set alice    '\'00000000-0000-0000-0000-0000000000a1\''
+\set bruno    '\'00000000-0000-0000-0000-0000000000a2\''
+\set nophone  '\'00000000-0000-0000-0000-0000000000a3\''
+\set cut      '\'00000000-0000-0000-0000-00000000c001\''
+\set hidden   '\'00000000-0000-0000-0000-00000000c002\''
