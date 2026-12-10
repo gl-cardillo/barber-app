@@ -25,7 +25,7 @@ export function BookingSummary({ serviceName, startsAt, endsAt, priceCents, time
     <dl className="divide-y divide-neutral-100 rounded-xl bg-white px-4 ring-1 ring-neutral-200">
       {rows.map((row) => (
         <div key={row.label} className="flex justify-between gap-4 py-3">
-          <dt className="text-neutral-500">{row.label}</dt>
+          <dt className="text-neutral-600">{row.label}</dt>
           <dd className="text-right font-medium text-neutral-900 first-letter:uppercase">{row.value}</dd>
         </div>
       ))}

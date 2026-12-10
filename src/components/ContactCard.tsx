@@ -6,7 +6,7 @@ export function ContactCard({ phone, email }: { phone: string | null; email: str
 
   return (
     <section className="rounded-xl bg-white p-4 ring-1 ring-neutral-200">
-      <h2 className="text-sm font-medium text-neutral-500">{t('agenda.contact')}</h2>
+      <h2 className="text-sm font-medium text-neutral-600">{t('agenda.contact')}</h2>
       {phone ? (
         <>
           <p className="mt-1 text-lg font-medium text-neutral-900 tabular-nums">{phone}</p>

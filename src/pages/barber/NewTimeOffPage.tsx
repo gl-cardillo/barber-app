@@ -9,6 +9,7 @@ import { useWorkingHours } from '../../shared/workingHours'
 import { BookingStepHeader } from '../../components/BookingStepHeader'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { inputClass } from './bookingForm'
+import { LoadingBlock } from '../../components/LoadingBlock'
 
 const timePattern = /^\d{2}:\d{2}$/
 
@@ -23,7 +24,7 @@ export function NewTimeOffPage() {
 
   if (settings.error) return <ErrorMessage error={settings.error} />
   if (!settings.data) {
-    return <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+    return <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
   }
 
   const timeZone = settings.data.timezone
@@ -182,7 +183,7 @@ function TimeOffForm({ timeZone, initialDay, fromManage }: { timeZone: string; i
               placeholder={t('timeOff.reasonPlaceholder')}
               className={inputClass}
             />
-            <p className="mt-1 text-sm text-neutral-500">{t('timeOff.reasonHint')}</p>
+            <p className="mt-1 text-sm text-neutral-600">{t('timeOff.reasonHint')}</p>
           </div>
         </div>
 

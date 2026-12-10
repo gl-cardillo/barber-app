@@ -4,6 +4,7 @@ import { useProfile, useUpdateProfile, type Profile } from '../../../shared/prof
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ErrorMessage } from '../../../components/ErrorMessage'
 import { inputClass } from '../bookingForm'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
@@ -17,7 +18,7 @@ export function NotificationsPage() {
       {profile.error ? (
         <ErrorMessage error={profile.error} />
       ) : !profile.data ? (
-        <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+        <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
       ) : (
         <NotificationsForm profile={profile.data} />
       )}
@@ -83,14 +84,14 @@ function NotificationsForm({ profile }: { profile: Profile }) {
             placeholder={profile.email ?? ''}
             aria-invalid={addressInvalid}
             aria-describedby={addressInvalid ? 'notify-email-error' : 'notify-email-hint'}
-            className={`${inputClass} disabled:bg-neutral-100 disabled:text-neutral-500`}
+            className={`${inputClass} disabled:bg-neutral-100 disabled:text-neutral-600`}
           />
           {addressInvalid ? (
             <p id="notify-email-error" className="mt-1 text-sm text-red-700">
               {t('notifications.addressInvalid')}
             </p>
           ) : (
-            <p id="notify-email-hint" className="mt-1 text-sm text-neutral-500">
+            <p id="notify-email-hint" className="mt-1 text-sm text-neutral-600">
               {profile.email
                 ? t('notifications.addressHint', { email: profile.email })
                 : t('notifications.addressHintNoLogin')}

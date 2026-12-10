@@ -13,6 +13,7 @@ import { BookingStepHeader } from '../../components/BookingStepHeader'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { BookingTimeFields, DayBookings } from './BookingTimeFields'
 import { inputClass, slotTimes } from './bookingForm'
+import { LoadingBlock } from '../../components/LoadingBlock'
 
 const QUARTER_HOUR = 15 * 60_000
 
@@ -25,7 +26,7 @@ export function NewBookingPage() {
   const error = settings.error ?? preset.error
   if (error) return <ErrorMessage error={error} />
   if (!settings.data || (customerId && preset.isPending)) {
-    return <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+    return <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
   }
 
   const timeZone = settings.data.timezone

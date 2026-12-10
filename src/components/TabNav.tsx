@@ -14,7 +14,7 @@ export function TabNav({ tabs, maxWidth }: { tabs: Tab[]; maxWidth: string }) {
             className={`-mb-px flex-1 border-b-2 py-3 text-center text-sm font-medium ${
               tab.active
                 ? 'border-neutral-900 text-neutral-900'
-                : 'border-transparent text-neutral-500 hover:text-neutral-800'
+                : 'border-transparent text-neutral-600 hover:text-neutral-800'
             }`}
           >
             {tab.label}

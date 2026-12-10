@@ -5,6 +5,7 @@ import { useAllServices, useReorderServices, type Service } from '../../../share
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ChevronIcon } from '../../../components/ChevronIcon'
 import { ErrorMessage } from '../../../components/ErrorMessage'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 export function ServicesPage() {
   const { t, i18n } = useTranslation()
@@ -35,7 +36,7 @@ export function ServicesPage() {
         {services.isError ? (
           <ErrorMessage error={services.error} />
         ) : !services.data ? (
-          <div className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+          <LoadingBlock className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
         ) : services.data.length === 0 ? (
           <p className="rounded-xl bg-white p-6 text-center text-neutral-600 ring-1 ring-neutral-200">
             {t('manage.noServices')}
@@ -69,7 +70,7 @@ export function ServicesPage() {
                   className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-2 py-2 hover:bg-neutral-50"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className={`truncate font-medium ${service.active ? 'text-neutral-900' : 'text-neutral-500'}`}>
+                    <p className={`truncate font-medium ${service.active ? 'text-neutral-900' : 'text-neutral-600'}`}>
                       {service.name}
                     </p>
                     <p className="text-sm text-neutral-600">

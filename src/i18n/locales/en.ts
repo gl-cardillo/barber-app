@@ -3,6 +3,8 @@ import type { Translations } from './it'
 const en: Translations = {
   app: {
     name: 'Barber App',
+    loading: 'Loading…',
+    skipToContent: 'Skip to content',
   },
   auth: {
     tagline: 'Book your haircut in seconds.',

@@ -60,7 +60,7 @@ export function LoginPage() {
               {redirecting ? t('auth.redirecting') : t('auth.signInWithGoogle')}
             </button>
             {error !== null && <ErrorMessage error={error} className="text-center" />}
-            <p className="text-center text-sm text-neutral-500">{t('auth.phoneNote')}</p>
+            <p className="text-center text-sm text-neutral-600">{t('auth.phoneNote')}</p>
           </div>
         )}
 
@@ -89,7 +89,7 @@ function DemoSignIn() {
         {signIn.isPending ? t('demo.starting') : t('demo.start')}
       </button>
       {signIn.isError && <ErrorMessage error={signIn.error} className="text-center" />}
-      <p className="text-center text-sm text-neutral-500">{t('demo.startNote')}</p>
+      <p className="text-center text-sm text-neutral-600">{t('demo.startNote')}</p>
     </div>
   )
 }

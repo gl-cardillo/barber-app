@@ -123,7 +123,7 @@ function ConfirmForm({
       >
         {bookSlot.isPending ? t('booking.confirming') : t('booking.confirm')}
       </button>
-      <p className="text-center text-sm text-neutral-500">{t('booking.payInShop')}</p>
+      <p className="text-center text-sm text-neutral-600">{t('booking.payInShop')}</p>
     </form>
   )
 }

@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AppHeader } from '../components/AppHeader'
+import { SkipLink } from '../components/SkipLink'
 import { TabNav } from '../components/TabNav'
 
 export function CustomerLayout() {
@@ -19,9 +20,10 @@ export function CustomerLayout() {
 
   return (
     <div className="min-h-screen bg-neutral-100">
+      <SkipLink />
       <AppHeader maxWidth="max-w-lg" />
       <TabNav tabs={tabs} maxWidth="max-w-lg" />
-      <main className="mx-auto max-w-lg px-4 py-6">
+      <main id="main" className="mx-auto max-w-lg px-4 py-6">
         <Outlet />
       </main>
     </div>

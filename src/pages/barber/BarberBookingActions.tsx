@@ -73,7 +73,7 @@ function CancelForm({ booking, onClose }: { booking: AgendaBooking; onClose: () 
         placeholder={t('agenda.reasonPlaceholder')}
         className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-neutral-900 focus:border-neutral-900 focus:outline-none"
       />
-      {booking.customer_id && <p className="mt-1 text-sm text-neutral-500">{t('agenda.reasonHint')}</p>}
+      {booking.customer_id && <p className="mt-1 text-sm text-neutral-600">{t('agenda.reasonHint')}</p>}
       {cancelBooking.isError && <ErrorMessage error={cancelBooking.error} className="mt-2" />}
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button type="button" onClick={onClose} disabled={cancelBooking.isPending} className={secondaryButton}>

@@ -24,7 +24,7 @@ export function TimeOffRow({ block, day, timeZone }: { block: TimeOff; day: DayK
           ) : (
             <>
               <p className="font-semibold">{label(block.starts_at)}</p>
-              <p className="text-neutral-500">{label(block.ends_at)}</p>
+              <p className="text-neutral-600">{label(block.ends_at)}</p>
             </>
           )}
         </div>

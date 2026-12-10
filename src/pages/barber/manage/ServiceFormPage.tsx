@@ -6,6 +6,7 @@ import { useAllServices, useDeleteService, useSaveService, type Service } from '
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ErrorMessage } from '../../../components/ErrorMessage'
 import { inputClass } from '../bookingForm'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 const listPath = '/barber/manage/services'
 
@@ -16,7 +17,7 @@ export function ServiceFormPage() {
 
   if (services.error) return <ErrorMessage error={services.error} />
   if (!services.data) {
-    return <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+    return <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
   }
 
   const isNew = serviceId === undefined
@@ -148,7 +149,7 @@ function ServiceForm({ service, nextSortOrder }: { service?: Service; nextSortOr
             />
             <span>
               <span className="block text-sm font-medium text-neutral-700">{t('manage.visible')}</span>
-              <span className="block text-sm text-neutral-500">{t('manage.visibleHint')}</span>
+              <span className="block text-sm text-neutral-600">{t('manage.visibleHint')}</span>
             </span>
           </label>
         </div>

@@ -7,6 +7,7 @@ import { addDaysToKey, dateLocale, dayKeyOf, dayStartIso, formatDateTime, format
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ErrorMessage } from '../../../components/ErrorMessage'
 import { TimeOffCard } from '../TimeOffRow'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 export function TimeOffPage() {
   const { t, i18n } = useTranslation()
@@ -31,7 +32,7 @@ export function TimeOffPage() {
         {error ? (
           <ErrorMessage error={error} />
         ) : !blocks.data || !timeZone ? (
-          <div className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+          <LoadingBlock className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
         ) : blocks.data.length === 0 ? (
           <p className="rounded-xl bg-white p-6 text-center text-neutral-600 ring-1 ring-neutral-200">
             {t('manage.noTimeOff')}

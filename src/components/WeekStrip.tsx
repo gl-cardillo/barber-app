@@ -42,7 +42,7 @@ export function WeekStrip({ day, today, timeZone, onSelect }: Props) {
               selected
                 ? 'bg-neutral-900 text-white ring-neutral-900'
                 : closed
-                  ? 'bg-transparent text-neutral-400 ring-neutral-200 hover:ring-neutral-400'
+                  ? 'bg-transparent text-neutral-600 ring-neutral-200 hover:ring-neutral-400'
                   : 'bg-white text-neutral-900 ring-neutral-200 hover:ring-neutral-400'
             }`}
           >

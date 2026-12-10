@@ -4,6 +4,7 @@ import { addDaysToKey, dateLocale, formatDayKey } from '../../../shared/time'
 import { useSaveWorkingHours, useWorkingHours, type HoursRange, type WorkingHours } from '../../../shared/workingHours'
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ErrorMessage } from '../../../components/ErrorMessage'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 // monday first; working_hours.weekday uses 0 = sunday
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 0]
@@ -55,7 +56,7 @@ export function WorkingHoursPage() {
       {hours.error ? (
         <ErrorMessage error={hours.error} />
       ) : !hours.data ? (
-        <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+        <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
       ) : (
         <HoursForm initial={hours.data} />
       )}
@@ -130,7 +131,7 @@ function HoursForm({ initial }: { initial: WorkingHours[] }) {
                         }
                         className="min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-neutral-900 focus:border-neutral-900 focus:outline-none"
                       />
-                      <span className="text-neutral-500">–</span>
+                      <span className="text-neutral-600">–</span>
                       <input
                         type="time"
                         step={300}
@@ -146,7 +147,7 @@ function HoursForm({ initial }: { initial: WorkingHours[] }) {
                         type="button"
                         onClick={() => update(day, ranges.filter((row) => row.key !== range.key))}
                         aria-label={t('manage.removeRange', { from: range.start, to: range.end })}
-                        className="shrink-0 rounded-md p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                        className="shrink-0 rounded-md p-2 text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
                       >
                         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true" className="size-4">
                           <path d="M5 5l10 10M15 5 5 15" strokeLinecap="round" />

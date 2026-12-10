@@ -5,6 +5,7 @@ import { useShopSettings, useUpdateSettings, type ShopSettings } from '../../../
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ErrorMessage } from '../../../components/ErrorMessage'
 import { inputClass } from '../bookingForm'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 export function ShopInfoPage() {
   const { t } = useTranslation()
@@ -16,7 +17,7 @@ export function ShopInfoPage() {
       {settings.error ? (
         <ErrorMessage error={settings.error} />
       ) : !settings.data ? (
-        <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+        <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
       ) : (
         <ShopInfoForm settings={settings.data} />
       )}
@@ -92,7 +93,7 @@ function ShopInfoForm({ settings }: { settings: ShopSettings }) {
             aria-describedby="shop-address-hint"
             className={inputClass}
           />
-          <p id="shop-address-hint" className="mt-1 text-sm text-neutral-500">
+          <p id="shop-address-hint" className="mt-1 text-sm text-neutral-600">
             {t('shopInfo.addressHint')}
           </p>
         </div>
@@ -116,7 +117,7 @@ function ShopInfoForm({ settings }: { settings: ShopSettings }) {
               {t('onboarding.phoneInvalid')}
             </p>
           ) : (
-            <p id="shop-phone-hint" className="mt-1 text-sm text-neutral-500">
+            <p id="shop-phone-hint" className="mt-1 text-sm text-neutral-600">
               {t('shopInfo.phoneHint')}
             </p>
           )}

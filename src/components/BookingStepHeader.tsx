@@ -15,7 +15,7 @@ export function BookingStepHeader({ step, title, backTo }: { step?: number; titl
         {t('booking.back')}
       </Link>
       {step !== undefined && (
-        <p className="mt-3 text-sm font-medium text-neutral-500">{t('booking.step', { step, total: 3 })}</p>
+        <p className="mt-3 text-sm font-medium text-neutral-600">{t('booking.step', { step, total: 3 })}</p>
       )}
       <h1 className="mt-2 text-2xl font-semibold tracking-tight text-neutral-900">{title}</h1>
     </div>

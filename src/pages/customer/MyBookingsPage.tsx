@@ -7,6 +7,7 @@ import { useShopSettings, type ShopSettings } from '../../shared/settings'
 import { dateLocale, formatDateTime, formatTime } from '../../shared/time'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { statusStyles } from '../../components/statusStyles'
+import { LoadingBlock } from '../../components/LoadingBlock'
 
 export function MyBookingsPage() {
   const { t } = useTranslation()
@@ -17,7 +18,7 @@ export function MyBookingsPage() {
 
   if (error) return <ErrorMessage error={error} />
   if (!bookings.data || !settings.data) {
-    return <div className="h-32 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+    return <LoadingBlock className="h-32 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
   }
 
   const timeZone = settings.data.timezone
@@ -34,7 +35,7 @@ export function MyBookingsPage() {
       )}
 
       <section className="mt-6">
-        <h2 className="text-sm font-medium text-neutral-500">{t('bookings.upcoming')}</h2>
+        <h2 className="text-sm font-medium text-neutral-600">{t('bookings.upcoming')}</h2>
         {upcoming.length === 0 ? (
           <div className="mt-2 rounded-xl bg-white p-4 text-center ring-1 ring-neutral-200">
             <p className="text-neutral-600">{t('bookings.noUpcoming')}</p>
@@ -60,7 +61,7 @@ export function MyBookingsPage() {
 
       {past.length > 0 && (
         <section className="mt-8">
-          <h2 className="text-sm font-medium text-neutral-500">{t('bookings.past')}</h2>
+          <h2 className="text-sm font-medium text-neutral-600">{t('bookings.past')}</h2>
           <ul className="mt-2 space-y-2">
             {past.map((booking) => (
               <li key={booking.id}>

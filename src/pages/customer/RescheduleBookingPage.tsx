@@ -75,7 +75,7 @@ export function RescheduleBookingPage() {
       {selected && (
         <div className="fixed inset-x-0 bottom-0 border-t border-neutral-200 bg-white px-4 py-4 shadow-lg">
           <div className="mx-auto max-w-lg">
-            <p className="text-sm text-neutral-500">{t('bookings.newTime')}</p>
+            <p className="text-sm text-neutral-600">{t('bookings.newTime')}</p>
             <p className="font-medium text-neutral-900 first-letter:uppercase">{when(selected.slot_start)}</p>
             {reschedule.isError && <ErrorMessage error={reschedule.error} className="mt-2" />}
             <button

@@ -8,6 +8,7 @@ import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ChevronIcon } from '../../../components/ChevronIcon'
 import { ErrorMessage } from '../../../components/ErrorMessage'
 import { inputClass } from '../bookingForm'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 type Sort = 'name' | 'recent' | 'noShows'
 
@@ -70,7 +71,7 @@ export function CustomersPage() {
         {customers.isError ? (
           <ErrorMessage error={customers.error} />
         ) : !customers.data || !timeZone ? (
-          <div className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+          <LoadingBlock className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
         ) : (
           <>
             <p className="px-1 text-sm text-neutral-600">{t('customers.count', { count: shown.length })}</p>

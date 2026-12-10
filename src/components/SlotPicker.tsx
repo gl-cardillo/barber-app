@@ -13,6 +13,7 @@ import {
   type DayKey,
 } from '../shared/time'
 import { ErrorMessage } from './ErrorMessage'
+import { LoadingBlock } from './LoadingBlock'
 
 type Props = {
   serviceId: string
@@ -50,7 +51,7 @@ export function SlotPicker({ serviceId, timeZone, windowDays, selectedStart, exc
     )
 
   if (slots.isPending) {
-    return <div className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+    return <LoadingBlock className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
   }
   if (slots.isError) return <ErrorMessage error={slots.error} />
   if (!firstFreeDay) {
@@ -102,7 +103,7 @@ export function SlotPicker({ serviceId, timeZone, windowDays, selectedStart, exc
 
       {groups.map((group) => (
         <section key={group.label} className="mt-4">
-          <h3 className="text-sm font-medium text-neutral-500">{group.label}</h3>
+          <h3 className="text-sm font-medium text-neutral-600">{group.label}</h3>
           <div className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-5">
             {group.slots.map((slot) => {
               const selected = slot.slot_start === selectedStart

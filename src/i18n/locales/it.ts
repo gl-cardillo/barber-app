@@ -1,6 +1,8 @@
 const it = {
   app: {
     name: 'Barber App',
+    loading: 'Caricamento…',
+    skipToContent: 'Vai al contenuto',
   },
   auth: {
     tagline: 'Prenota il tuo taglio in pochi secondi.',

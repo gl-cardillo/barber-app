@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { normalizePhone } from '../../shared/phone'
 import { useDeleteAccount, useProfile, useUpdateProfile, type Profile } from '../../shared/profile'
 import { ErrorMessage } from '../../components/ErrorMessage'
+import { LoadingBlock } from '../../components/LoadingBlock'
 
 const inputClass =
   'mt-1 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-neutral-900 focus:border-neutral-900 focus:outline-none'
@@ -19,7 +20,7 @@ export function AccountPage() {
         {profile.error ? (
           <ErrorMessage error={profile.error} />
         ) : !profile.data ? (
-          <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+          <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
         ) : (
           <>
             <ProfileForm profile={profile.data} />

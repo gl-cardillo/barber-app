@@ -16,6 +16,7 @@ import {
 import { addDaysToKey, dateLocale, formatDayKey, todayKey } from '../../../shared/time'
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ErrorMessage } from '../../../components/ErrorMessage'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 const barColor = '#257de0'
 const barActive = '#1859a6'
@@ -64,7 +65,7 @@ export function StatsPage() {
         {stats.error ? (
           <ErrorMessage error={stats.error} />
         ) : !stats.data || !range ? (
-          <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+          <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
         ) : (
           <StatsBody stats={stats.data} range={range} />
         )}
@@ -101,13 +102,13 @@ function StatsBody({ stats, range }: { stats: BarberStats; range: DayRange }) {
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {tiles.map((tile) => (
           <div key={tile.label} className="rounded-xl bg-white p-3 ring-1 ring-neutral-200">
-            <dt className="text-xs font-medium text-neutral-500">{tile.label}</dt>
+            <dt className="text-xs font-medium text-neutral-600">{tile.label}</dt>
             <dd className="mt-1 text-xl font-semibold tabular-nums text-neutral-900">{tile.value}</dd>
-            {tile.note && <dd className="mt-0.5 text-xs text-neutral-500">{tile.note}</dd>}
+            {tile.note && <dd className="mt-0.5 text-xs text-neutral-600">{tile.note}</dd>}
           </div>
         ))}
       </dl>
-      <p className="px-1 text-xs text-neutral-500">{t('stats.revenueNote')}</p>
+      <p className="px-1 text-xs text-neutral-600">{t('stats.revenueNote')}</p>
 
       {totals.done + totals.upcoming + totals.no_shows === 0 ? (
         <p className="rounded-xl bg-white p-6 text-center text-neutral-600 ring-1 ring-neutral-200">{t('stats.empty')}</p>
@@ -145,7 +146,7 @@ function TableToggle({ children }: { children: ReactNode }) {
   )
 }
 
-const th = 'py-1.5 pr-3 text-left font-medium text-neutral-500'
+const th = 'py-1.5 pr-3 text-left font-medium text-neutral-600'
 const td = 'py-1.5 pr-3 text-neutral-900'
 const tdNum = 'py-1.5 text-right tabular-nums text-neutral-900'
 
@@ -170,7 +171,7 @@ function VolumeChart({ buckets }: { buckets: DayBucket[] }) {
     <ChartCard title={t(weekly ? 'stats.perWeek' : 'stats.perDay')} caption={caption}>
       <div className="relative mt-6 h-32 border-b border-[#c2c2c2]" onPointerLeave={() => setActive(null)}>
         <div className="absolute inset-x-0 top-0 border-t border-[#e7e7e7]" aria-hidden="true" />
-        <span className="absolute -top-5 right-0 text-xs tabular-nums text-neutral-500" aria-hidden="true">
+        <span className="absolute -top-5 right-0 text-xs tabular-nums text-neutral-600" aria-hidden="true">
           {max}
         </span>
         <div className="relative flex h-full items-end gap-0.5" aria-hidden="true">
@@ -192,7 +193,7 @@ function VolumeChart({ buckets }: { buckets: DayBucket[] }) {
           ))}
         </div>
       </div>
-      <div className="mt-1 flex justify-between text-xs text-neutral-500">
+      <div className="mt-1 flex justify-between text-xs text-neutral-600">
         <span>{formatDayKey(buckets[0].from, 'd MMM', locale)}</span>
         <span>{formatDayKey(buckets.at(-1)!.to, 'd MMM', locale)}</span>
       </div>
@@ -245,7 +246,7 @@ function SlotHeatmap({ slots }: { slots: BarberStats['by_slot'] }) {
   return (
     <ChartCard title={t('stats.busiest')} caption={caption}>
       <div
-        className="mt-3 grid gap-0.5 text-xs text-neutral-500"
+        className="mt-3 grid gap-0.5 text-xs text-neutral-600"
         style={{ gridTemplateColumns: `auto repeat(${hours.length}, minmax(0, 1fr))` }}
         onPointerLeave={() => setActive(null)}
         aria-hidden="true"
@@ -275,7 +276,7 @@ function SlotHeatmap({ slots }: { slots: BarberStats['by_slot'] }) {
           </Fragment>
         ))}
       </div>
-      <div className="mt-2 flex items-center justify-end gap-1 text-xs text-neutral-500" aria-hidden="true">
+      <div className="mt-2 flex items-center justify-end gap-1 text-xs text-neutral-600" aria-hidden="true">
         <span>{t('stats.fewer')}</span>
         {heatRamp.map((step) => (
           <span key={step} className="size-3 rounded-sm" style={{ backgroundColor: step }} />

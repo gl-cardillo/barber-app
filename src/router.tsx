@@ -6,6 +6,7 @@ import { BarberLayout } from './layouts/BarberLayout'
 import { LoginPage } from './pages/LoginPage'
 import { OnboardingPage } from './pages/OnboardingPage'
 import { PageFallback } from './components/PageFallback'
+import { AppRoot } from './components/AppRoot'
 
 function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
   return async () => ({ Component: (await load())[name] })
@@ -13,6 +14,7 @@ function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, n
 
 export const router = createBrowserRouter([
   {
+    element: <AppRoot />,
     hydrateFallbackElement: <PageFallback />,
     children: [
       {

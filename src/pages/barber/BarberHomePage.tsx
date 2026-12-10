@@ -11,6 +11,7 @@ import { ErrorMessage } from '../../components/ErrorMessage'
 import { statusStyles } from '../../components/statusStyles'
 import { WeekStrip } from '../../components/WeekStrip'
 import { TimeOffRow } from './TimeOffRow'
+import { LoadingBlock } from '../../components/LoadingBlock'
 
 export function BarberHomePage() {
   const { t, i18n } = useTranslation()
@@ -44,7 +45,7 @@ export function BarberHomePage() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-neutral-500">{t('agenda.title')}</p>
+          <p className="text-sm font-medium text-neutral-600">{t('agenda.title')}</p>
           <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 first-letter:uppercase">
             {formatDayKey(day, 'EEEE d MMMM', locale)}
           </h1>
@@ -145,7 +146,7 @@ function DayList({
 
       {cancelled.length > 0 && (
         <details className="mt-6">
-          <summary className="cursor-pointer text-sm font-medium text-neutral-500">
+          <summary className="cursor-pointer text-sm font-medium text-neutral-600">
             {t('agenda.cancelled', { count: cancelled.length })}
           </summary>
           <ul className="mt-2 space-y-2 opacity-70">
@@ -176,7 +177,7 @@ function AgendaRow({ booking, timeZone, now }: { booking: AgendaBooking; timeZon
     >
       <div className="w-14 shrink-0 tabular-nums">
         <p className="font-semibold text-neutral-900">{formatTime(booking.starts_at, timeZone, locale)}</p>
-        <p className="text-sm text-neutral-500">{formatTime(booking.ends_at, timeZone, locale)}</p>
+        <p className="text-sm text-neutral-600">{formatTime(booking.ends_at, timeZone, locale)}</p>
       </div>
       <div className="min-w-0 flex-1">
         <p className="truncate font-medium text-neutral-900">{customerName(booking) ?? t('agenda.unnamed')}</p>
@@ -198,5 +199,5 @@ function AgendaRow({ booking, timeZone, now }: { booking: AgendaBooking; timeZon
 }
 
 function AgendaSkeleton() {
-  return <div className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+  return <LoadingBlock className="h-40 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
 }

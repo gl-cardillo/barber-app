@@ -12,6 +12,7 @@ import { ContactCard } from '../../components/ContactCard'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { statusStyles } from '../../components/statusStyles'
 import { BarberBookingActions } from './BarberBookingActions'
+import { LoadingBlock } from '../../components/LoadingBlock'
 
 export function BarberBookingPage() {
   const { t } = useTranslation()
@@ -22,7 +23,7 @@ export function BarberBookingPage() {
 
   if (error) return <ErrorMessage error={error} />
   if (booking.isPending || !settings.data) {
-    return <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+    return <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
   }
   if (!booking.data) return <BookingStepHeader title={t('errors.BOOKING_NOT_FOUND')} backTo="/barber" />
 
@@ -61,7 +62,7 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
             {t('customers.viewCustomer')}
           </Link>
         ) : (
-          <span className="text-sm text-neutral-500">{t('agenda.walkIn')}</span>
+          <span className="text-sm text-neutral-600">{t('agenda.walkIn')}</span>
         )}
       </div>
 
@@ -77,7 +78,7 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
         <ContactCard phone={phone} email={email} />
 
         <section className="rounded-xl bg-white p-4 ring-1 ring-neutral-200">
-          <h2 className="text-sm font-medium text-neutral-500">{t('agenda.appointment')}</h2>
+          <h2 className="text-sm font-medium text-neutral-600">{t('agenda.appointment')}</h2>
           <dl className="mt-2 divide-y divide-neutral-100">
             <Row label={t('booking.date')}>
               <span className="first-letter:uppercase">
@@ -99,7 +100,7 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
           </dl>
         </section>
 
-        <section className="space-y-1 px-1 text-sm text-neutral-500">
+        <section className="space-y-1 px-1 text-sm text-neutral-600">
           <p>
             {t('agenda.bookedOn', {
               when: formatDateTime(booking.created_at, 'd MMM yyyy, HH:mm', timeZone, locale),
@@ -126,7 +127,7 @@ function BookingDetails({ booking, timeZone }: { booking: AgendaBooking; timeZon
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex justify-between gap-4 py-2">
-      <dt className="shrink-0 text-neutral-500">{label}</dt>
+      <dt className="shrink-0 text-neutral-600">{label}</dt>
       <dd className="min-w-0 text-right font-medium break-words text-neutral-900">{children}</dd>
     </div>
   )

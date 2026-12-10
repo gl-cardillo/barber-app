@@ -9,6 +9,7 @@ import { BookingStepHeader } from '../../components/BookingStepHeader'
 import { ErrorMessage } from '../../components/ErrorMessage'
 import { BookingTimeFields, DayBookings } from './BookingTimeFields'
 import { slotTimes } from './bookingForm'
+import { LoadingBlock } from '../../components/LoadingBlock'
 
 export function MoveBookingPage() {
   const { t } = useTranslation()
@@ -20,7 +21,7 @@ export function MoveBookingPage() {
 
   if (error) return <ErrorMessage error={error} />
   if (booking.isPending || !settings.data) {
-    return <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+    return <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
   }
   if (!booking.data) return <BookingStepHeader title={t('errors.BOOKING_NOT_FOUND')} backTo="/barber" />
   if (booking.data.status !== 'booked') {

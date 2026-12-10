@@ -4,6 +4,7 @@ import { useShopSettings, useUpdateSettings, type ShopSettings } from '../../../
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ErrorMessage } from '../../../components/ErrorMessage'
 import { inputClass } from '../bookingForm'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 type RuleKey =
   | 'booking_window_days'
@@ -35,7 +36,7 @@ export function RulesPage() {
       {settings.error ? (
         <ErrorMessage error={settings.error} />
       ) : !settings.data ? (
-        <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+        <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
       ) : (
         <RulesForm settings={settings.data} />
       )}

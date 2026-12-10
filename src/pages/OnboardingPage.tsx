@@ -87,7 +87,7 @@ function OnboardingForm({ profile }: { profile: Profile }) {
               aria-invalid={phoneError}
               className={inputClass(phoneError)}
             />
-            <span className={`mt-1 block text-sm ${phoneError ? 'text-red-700' : 'text-neutral-500'}`}>
+            <span className={`mt-1 block text-sm ${phoneError ? 'text-red-700' : 'text-neutral-600'}`}>
               {phoneError ? t('onboarding.phoneInvalid') : t('onboarding.phoneHint')}
             </span>
           </label>

@@ -11,6 +11,7 @@ import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ContactCard } from '../../../components/ContactCard'
 import { ErrorMessage } from '../../../components/ErrorMessage'
 import { statusStyles } from '../../../components/statusStyles'
+import { LoadingBlock } from '../../../components/LoadingBlock'
 
 const listPath = '/barber/manage/customers'
 
@@ -25,7 +26,7 @@ export function CustomerPage() {
 
   if (error) return <ErrorMessage error={error} />
   if (customer.isPending || !timeZone) {
-    return <div className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+    return <LoadingBlock className="h-64 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
   }
   if (!customer.data) return <BookingStepHeader title={t('customers.notFound')} backTo={listPath} />
 
@@ -53,7 +54,7 @@ export function CustomerPage() {
           <dl className="grid grid-cols-3 gap-2">
             {facts.map((fact) => (
               <div key={fact.label} className="rounded-xl bg-white p-3 text-center ring-1 ring-neutral-200">
-                <dt className="text-xs font-medium text-neutral-500">{fact.label}</dt>
+                <dt className="text-xs font-medium text-neutral-600">{fact.label}</dt>
                 <dd className={`mt-1 text-xl font-semibold tabular-nums ${fact.alert ? 'text-red-700' : 'text-neutral-900'}`}>
                   {fact.value}
                 </dd>
@@ -65,9 +66,9 @@ export function CustomerPage() {
         <BlockSection customer={customer.data} timeZone={timeZone} />
 
         <section>
-          <h2 className="px-1 text-sm font-medium text-neutral-500">{t('customers.history')}</h2>
+          <h2 className="px-1 text-sm font-medium text-neutral-600">{t('customers.history')}</h2>
           {!bookings.data ? (
-            <div className="mt-2 h-24 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+            <LoadingBlock className="mt-2 h-24 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
           ) : bookings.data.length === 0 ? (
             <p className="mt-2 rounded-xl bg-white p-6 text-center text-neutral-600 ring-1 ring-neutral-200">
               {t('customers.noHistory')}
@@ -101,7 +102,7 @@ function BlockSection({ customer, timeZone }: { customer: CustomerDetail; timeZo
     <section
       className={`rounded-xl p-4 ring-1 ${blocked ? 'bg-red-50 ring-red-200' : 'bg-white ring-neutral-200'}`}
     >
-      <h2 className="text-sm font-medium text-neutral-500">{t('customers.onlineBooking')}</h2>
+      <h2 className="text-sm font-medium text-neutral-600">{t('customers.onlineBooking')}</h2>
       {blocked && customer.blocked_at ? (
         <>
           <p className="mt-1 font-medium text-red-800">

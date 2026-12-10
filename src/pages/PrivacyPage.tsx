@@ -29,7 +29,7 @@ export function PrivacyPage() {
 
         <article className="mt-4 rounded-xl bg-white p-6 ring-1 ring-neutral-200">
           <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">{t('privacy.title')}</h1>
-          <p className="mt-1 text-sm text-neutral-500">{t('privacy.updated')}</p>
+          <p className="mt-1 text-sm text-neutral-600">{t('privacy.updated')}</p>
 
           <section className="mt-6">
             <h2 className="font-semibold text-neutral-900">{t('privacy.controllerTitle')}</h2>

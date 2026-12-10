@@ -7,6 +7,7 @@ import { useShopSettings, type ShopSettings } from '../../shared/settings'
 import { dateLocale, formatDateTime, formatTime } from '../../shared/time'
 import { ChevronIcon } from '../../components/ChevronIcon'
 import { ErrorMessage } from '../../components/ErrorMessage'
+import { LoadingBlock } from '../../components/LoadingBlock'
 
 export function CustomerHomePage() {
   const { t } = useTranslation()
@@ -27,9 +28,9 @@ export function CustomerHomePage() {
       {error && <ErrorMessage error={error} className="mt-4" />}
 
       <section className="mt-6">
-        <h2 className="text-sm font-medium text-neutral-500">{t('home.nextAppointment')}</h2>
+        <h2 className="text-sm font-medium text-neutral-600">{t('home.nextAppointment')}</h2>
         {!bookings.data || !settings.data ? (
-          <div className="mt-2 h-24 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" aria-hidden="true" />
+          <LoadingBlock className="mt-2 h-24 animate-pulse rounded-xl bg-white ring-1 ring-neutral-200" />
         ) : next ? (
           <NextAppointment
             startsAt={next.starts_at}

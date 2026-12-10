@@ -108,7 +108,7 @@ export function DayBookings({ day, timeZone, excludeId }: { day: string; timeZon
 
   return (
     <section className="px-1">
-      <h2 className="text-sm font-medium text-neutral-500">{t('agenda.alreadyBooked')}</h2>
+      <h2 className="text-sm font-medium text-neutral-600">{t('agenda.alreadyBooked')}</h2>
       <ul className="mt-1 space-y-0.5 text-sm text-neutral-700 tabular-nums">
         {others.map((row) => (
           <li key={row.id}>
