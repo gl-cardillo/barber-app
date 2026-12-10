@@ -14,6 +14,8 @@ Built with Vite, React, TypeScript, Tailwind CSS, TanStack Query and Supabase (P
 
 The database tests clear bookings, hours and settings inside a transaction they roll back, so run them only against the local stack, never with `--remote`.
 
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, unit tests and build, and in a second job applies every migration to a fresh database and runs the database tests, on each push to `main` and each pull request. It needs no secrets.
+
 ## Supabase setup
 
 1. Create a project and apply the files in `supabase/migrations` in order (`0001` → latest), either in the SQL Editor or with `npx supabase db push` after `npx supabase link`.
