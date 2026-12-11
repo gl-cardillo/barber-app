@@ -3,32 +3,43 @@ import { useLocation } from 'react-router-dom'
 
 const appName = import.meta.env.VITE_APP_NAME || 'Barber App'
 
-// after each navigation the new page's heading names the tab and takes focus, so screen readers announce it
+const pageHeading = () => document.querySelector<HTMLElement>('main h1') ?? document.querySelector<HTMLElement>('h1')
+
+// the tab is named after the page heading and, after each navigation, the heading takes focus so screen readers announce it
 export function useRouteFocus() {
   const { pathname } = useLocation()
-  const firstLoad = useRef(true)
+  const lastPath = useRef<string | null>(null)
 
   useEffect(() => {
-    const moveFocus = !firstLoad.current
-    firstLoad.current = false
+    const syncTitle = () => {
+      const title = pageHeading()?.textContent?.trim()
+      const next = title && title !== appName ? `${title} · ${appName}` : appName
+      if (document.title !== next) document.title = next
+    }
+    syncTitle()
+    const observer = new MutationObserver(syncTitle)
+    observer.observe(document.body, { subtree: true, childList: true, characterData: true })
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const moveFocus = lastPath.current !== null && lastPath.current !== pathname
+    lastPath.current = pathname
+    if (!moveFocus) return
     let frame = 0
     let tries = 0
 
-    const apply = () => {
-      const heading = document.querySelector<HTMLElement>('main h1') ?? document.querySelector<HTMLElement>('h1')
-      if (!heading && tries++ < 120) {
-        frame = requestAnimationFrame(apply)
+    const focusHeading = () => {
+      const heading = pageHeading()
+      if (!heading) {
+        if (tries++ < 120) frame = requestAnimationFrame(focusHeading)
         return
       }
-      const title = heading?.textContent?.trim()
-      document.title = title && title !== appName ? `${title} · ${appName}` : appName
-      if (moveFocus && heading) {
-        heading.tabIndex = -1
-        heading.focus({ preventScroll: true })
-      }
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
     }
 
-    apply()
+    focusHeading()
     return () => cancelAnimationFrame(frame)
   }, [pathname])
 }

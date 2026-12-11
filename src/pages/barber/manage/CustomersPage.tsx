@@ -35,7 +35,7 @@ export function CustomersPage() {
     <>
       <BookingStepHeader title={t('customers.title')} backTo="/barber/manage" />
 
-      <div className="grid grid-cols-[1fr_auto] gap-2">
+      <div className="grid gap-x-2 min-[400px]:grid-cols-[1fr_auto]">
         <div>
           <label htmlFor="customers-search" className="sr-only">
             {t('agenda.searchLabel')}

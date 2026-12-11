@@ -28,7 +28,7 @@ export function AppHeader({ badge, maxWidth }: { badge?: string; maxWidth: strin
         <div className="flex min-w-0 items-center gap-2">
           <span className="truncate text-lg font-semibold tracking-tight text-neutral-900">{shopName}</span>
           {badge && (
-            <span className="shrink-0 rounded-md bg-neutral-900 px-2 py-0.5 text-xs font-medium text-white">
+            <span className="hidden shrink-0 rounded-md bg-neutral-900 px-2 py-0.5 text-xs font-medium text-white min-[400px]:inline">
               {badge}
             </span>
           )}

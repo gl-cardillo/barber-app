@@ -167,6 +167,15 @@ function AgendaRow({ booking, timeZone, now }: { booking: AgendaBooking; timeZon
   const locale = dateLocale(i18n.resolvedLanguage)
   const status = displayStatus(booking, now)
   const inProgress = status === 'upcoming' && Date.parse(booking.starts_at) <= now
+  const badge = (className: string) => (
+    <span
+      className={`h-fit shrink-0 rounded-md px-2 py-0.5 text-xs font-medium ${className} ${
+        inProgress ? 'bg-neutral-900 text-white' : statusStyles[status]
+      }`}
+    >
+      {inProgress ? t('agenda.inProgress') : t(`agenda.status.${status}`)}
+    </span>
+  )
 
   return (
     <Link
@@ -186,14 +195,9 @@ function AgendaRow({ booking, timeZone, now }: { booking: AgendaBooking; timeZon
           {!booking.customer_id && ` · ${t('agenda.walkIn')}`}
         </p>
         {booking.notes && <p className="mt-1 text-sm text-neutral-600 italic">“{booking.notes}”</p>}
+        {badge('mt-1.5 inline-block sm:hidden')}
       </div>
-      <span
-        className={`h-fit shrink-0 rounded-md px-2 py-0.5 text-xs font-medium ${
-          inProgress ? 'bg-neutral-900 text-white' : statusStyles[status]
-        }`}
-      >
-        {inProgress ? t('agenda.inProgress') : t(`agenda.status.${status}`)}
-      </span>
+      {badge('hidden sm:block')}
     </Link>
   )
 }

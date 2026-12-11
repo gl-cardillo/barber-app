@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { useDemoSwitchRole } from '../shared/demo'
 import { useProfile } from '../shared/profile'
 import { ErrorMessage } from './ErrorMessage'
@@ -7,6 +8,7 @@ export function DemoBanner() {
   const { t } = useTranslation()
   const role = useProfile().data?.role
   const switchRole = useDemoSwitchRole()
+  const navigate = useNavigate()
 
   if (!role) return null
   const other = role === 'barber' ? 'customer' : 'barber'
@@ -19,7 +21,7 @@ export function DemoBanner() {
         </p>
         <button
           type="button"
-          onClick={() => switchRole.mutate(other)}
+          onClick={() => switchRole.mutate(other, { onSuccess: () => navigate('/', { replace: true }) })}
           disabled={switchRole.isPending}
           className="rounded-md bg-amber-900 px-3 py-1 font-medium text-white hover:bg-amber-800 disabled:opacity-60"
         >
