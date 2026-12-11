@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { normalizePhone } from '../../shared/phone'
 import { useDeleteAccount, useProfile, useUpdateProfile, type Profile } from '../../shared/profile'
 import { ErrorMessage } from '../../components/ErrorMessage'
+import { useConfirm } from '../../components/useConfirm'
 import { LoadingBlock } from '../../components/LoadingBlock'
 
 const inputClass =
@@ -86,9 +87,10 @@ function ProfileForm({ profile }: { profile: Profile }) {
               setJustSaved(false)
             }}
             aria-invalid={nameInvalid}
+            aria-describedby={nameInvalid ? 'account-name-error' : undefined}
             className={inputClass}
           />
-          {nameInvalid && <p className="mt-1 text-sm text-red-700">{t('onboarding.nameInvalid')}</p>}
+          {nameInvalid && <p id="account-name-error" className="mt-1 text-sm text-red-700">{t('onboarding.nameInvalid')}</p>}
         </div>
         <div>
           <label htmlFor="account-phone" className="text-sm font-medium text-neutral-700">
@@ -104,9 +106,10 @@ function ProfileForm({ profile }: { profile: Profile }) {
               setJustSaved(false)
             }}
             aria-invalid={!normalized}
+            aria-describedby={normalized ? undefined : 'account-phone-error'}
             className={inputClass}
           />
-          {!normalized && <p className="mt-1 text-sm text-red-700">{t('onboarding.phoneInvalid')}</p>}
+          {!normalized && <p id="account-phone-error" className="mt-1 text-sm text-red-700">{t('onboarding.phoneInvalid')}</p>}
         </div>
       </div>
 
@@ -156,21 +159,22 @@ function EmailPreference({ profile }: { profile: Profile }) {
 function DeleteAccount() {
   const { t } = useTranslation()
   const remove = useDeleteAccount()
-  const [confirming, setConfirming] = useState(false)
+  const { confirming, open, close, triggerRef, firstRef, titleId } = useConfirm()
 
   return (
     <div className="mt-8 border-t border-neutral-200 pt-6">
       {!confirming ? (
         <button
           type="button"
-          onClick={() => setConfirming(true)}
+          ref={triggerRef}
+          onClick={open}
           className="text-sm font-medium text-red-700 underline underline-offset-2 hover:text-red-900"
         >
           {t('account.delete')}
         </button>
       ) : (
         <div className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-neutral-200">
-          <p className="font-medium text-neutral-900">{t('account.deleteTitle')}</p>
+          <p id={titleId} className="font-medium text-neutral-900">{t('account.deleteTitle')}</p>
           <ul className="list-disc space-y-1 pl-5 text-sm text-neutral-700">
             <li>{t('account.deleteUpcoming')}</li>
             <li>{t('account.deleteData')}</li>
@@ -179,7 +183,9 @@ function DeleteAccount() {
           <div className="flex justify-end gap-2">
             <button
               type="button"
-              onClick={() => setConfirming(false)}
+              ref={firstRef}
+              aria-describedby={titleId}
+              onClick={close}
               className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 ring-1 ring-neutral-200 hover:ring-neutral-400"
             >
               {t('account.keep')}

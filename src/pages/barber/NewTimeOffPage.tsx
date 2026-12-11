@@ -59,6 +59,8 @@ function TimeOffForm({ timeZone, initialDay, fromManage }: { timeZone: string; i
 
   const until = untilInput ?? day
   const untilValid = isDayKey(until) && until >= day
+  const untilShown = allDay && validDay && !untilValid
+  const rangeInvalid = timePattern.test(from) && timePattern.test(to) && from >= to
 
   const range = !validDay
     ? null
@@ -127,12 +129,13 @@ function TimeOffForm({ timeZone, initialDay, fromManage }: { timeZone: string; i
                   value={until}
                   onChange={(event) => setUntilInput(event.target.value)}
                   aria-invalid={!untilValid}
+                  aria-describedby={untilShown ? 'time-off-until-error' : undefined}
                   className={inputClass}
                 />
               </div>
             )}
           </div>
-          {allDay && validDay && !untilValid && <p className="text-sm text-red-700">{t('timeOff.untilBeforeFrom')}</p>}
+          {untilShown && <p id="time-off-until-error" className="text-sm text-red-700">{t('timeOff.untilBeforeFrom')}</p>}
 
           {!allDay && (
             <div className="grid grid-cols-2 gap-3">
@@ -161,14 +164,15 @@ function TimeOffForm({ timeZone, initialDay, fromManage }: { timeZone: string; i
                   step={300}
                   value={to}
                   onChange={(event) => setToInput(event.target.value)}
-                  aria-invalid={timePattern.test(from) && timePattern.test(to) && from >= to}
+                  aria-invalid={rangeInvalid}
+                  aria-describedby={rangeInvalid ? 'time-off-to-error' : undefined}
                   className={inputClass}
                 />
               </div>
             </div>
           )}
-          {!allDay && timePattern.test(from) && timePattern.test(to) && from >= to && (
-            <p className="text-sm text-red-700">{t('timeOff.endBeforeStart')}</p>
+          {!allDay && rangeInvalid && (
+            <p id="time-off-to-error" className="text-sm text-red-700">{t('timeOff.endBeforeStart')}</p>
           )}
 
           <div>

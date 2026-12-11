@@ -125,6 +125,8 @@ function HoursForm({ initial }: { initial: WorkingHours[] }) {
                         step={300}
                         required
                         aria-label={`${name} ${index + 1}: ${t('timeOff.from')}`}
+                        aria-invalid={!dayValid(ranges)}
+                        aria-describedby={dayValid(ranges) ? undefined : `hours-${day}-error`}
                         value={range.start}
                         onChange={(event) =>
                           update(day, ranges.map((row) => (row.key === range.key ? { ...row, start: event.target.value } : row)))
@@ -137,6 +139,8 @@ function HoursForm({ initial }: { initial: WorkingHours[] }) {
                         step={300}
                         required
                         aria-label={`${name} ${index + 1}: ${t('timeOff.to')}`}
+                        aria-invalid={!dayValid(ranges)}
+                        aria-describedby={dayValid(ranges) ? undefined : `hours-${day}-error`}
                         value={range.end}
                         onChange={(event) =>
                           update(day, ranges.map((row) => (row.key === range.key ? { ...row, end: event.target.value } : row)))
@@ -155,7 +159,7 @@ function HoursForm({ initial }: { initial: WorkingHours[] }) {
                       </button>
                     </div>
                   ))}
-                  {!dayValid(ranges) && <p className="text-sm text-red-700">{t('manage.rangeInvalid')}</p>}
+                  {!dayValid(ranges) && <p id={`hours-${day}-error`} className="text-sm text-red-700">{t('manage.rangeInvalid')}</p>}
                   <button
                     type="button"
                     onClick={() => {

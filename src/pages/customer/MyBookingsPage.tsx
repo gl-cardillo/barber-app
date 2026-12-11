@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useCancelBooking, useMyBookings, type BookingWithService } from '../../shared/bookings'
@@ -6,6 +6,7 @@ import { canCustomerChange, displayStatus, splitBookings } from '../../shared/bo
 import { useShopSettings, type ShopSettings } from '../../shared/settings'
 import { dateLocale, formatDateTime, formatTime } from '../../shared/time'
 import { ErrorMessage } from '../../components/ErrorMessage'
+import { useConfirm } from '../../components/useConfirm'
 import { statusStyles } from '../../components/statusStyles'
 import { LoadingBlock } from '../../components/LoadingBlock'
 
@@ -126,7 +127,7 @@ function BookingCard({
 function UpcomingActions({ booking, settings }: { booking: BookingWithService; settings: ShopSettings }) {
   const { t } = useTranslation()
   const cancelBooking = useCancelBooking()
-  const [confirming, setConfirming] = useState(false)
+  const { confirming, open, close, triggerRef, firstRef, titleId } = useConfirm()
 
   if (!canCustomerChange(booking, settings.cancel_notice_minutes)) {
     return (
@@ -147,12 +148,14 @@ function UpcomingActions({ booking, settings }: { booking: BookingWithService; s
   if (confirming) {
     return (
       <div className="mt-4 border-t border-neutral-100 pt-3">
-        <p className="text-sm font-medium text-neutral-900">{t('bookings.cancelConfirm')}</p>
+        <p id={titleId} className="text-sm font-medium text-neutral-900">{t('bookings.cancelConfirm')}</p>
         {cancelBooking.isError && <ErrorMessage error={cancelBooking.error} className="mt-2" />}
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={() => setConfirming(false)}
+            ref={firstRef}
+            aria-describedby={titleId}
+            onClick={close}
             disabled={cancelBooking.isPending}
             className="rounded-lg border border-neutral-300 px-4 py-2.5 font-medium text-neutral-900 hover:bg-neutral-50 disabled:opacity-60"
           >
@@ -181,7 +184,8 @@ function UpcomingActions({ booking, settings }: { booking: BookingWithService; s
       </Link>
       <button
         type="button"
-        onClick={() => setConfirming(true)}
+        ref={triggerRef}
+        onClick={open}
         className="rounded-lg border border-neutral-300 px-4 py-2.5 font-medium text-red-700 hover:bg-red-50"
       >
         {t('bookings.cancel')}

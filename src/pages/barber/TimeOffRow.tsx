@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useDeleteTimeOff, type TimeOff } from '../../shared/timeOff'
 import { addDaysToKey, dateLocale, dayKeyOf, dayStartIso, formatDateTime, formatTime, type DayKey } from '../../shared/time'
 import { ErrorMessage } from '../../components/ErrorMessage'
+import { useConfirm } from '../../components/useConfirm'
 
 export function TimeOffRow({ block, day, timeZone }: { block: TimeOff; day: DayKey; timeZone: string }) {
   const { t, i18n } = useTranslation()
@@ -36,7 +37,7 @@ export function TimeOffRow({ block, day, timeZone }: { block: TimeOff; day: DayK
 export function TimeOffCard({ block, when, title }: { block: TimeOff; when?: ReactNode; title?: ReactNode }) {
   const { t } = useTranslation()
   const deleteTimeOff = useDeleteTimeOff()
-  const [confirming, setConfirming] = useState(false)
+  const { confirming, open, close, triggerRef, firstRef, titleId } = useConfirm()
 
   return (
     <div className="rounded-xl bg-neutral-100 px-4 py-3 ring-1 ring-neutral-200 ring-inset">
@@ -49,7 +50,8 @@ export function TimeOffCard({ block, when, title }: { block: TimeOff; when?: Rea
         {!confirming && (
           <button
             type="button"
-            onClick={() => setConfirming(true)}
+            ref={triggerRef}
+            onClick={open}
             className="h-fit shrink-0 text-sm font-medium text-neutral-600 underline underline-offset-2 hover:text-neutral-900"
           >
             {t('timeOff.remove')}
@@ -59,10 +61,12 @@ export function TimeOffCard({ block, when, title }: { block: TimeOff; when?: Rea
 
       {confirming && (
         <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
-          <span className="mr-auto text-sm text-neutral-700">{t('timeOff.removeConfirm')}</span>
+          <span id={titleId} className="mr-auto text-sm text-neutral-700">{t('timeOff.removeConfirm')}</span>
           <button
             type="button"
-            onClick={() => setConfirming(false)}
+            ref={firstRef}
+            aria-describedby={titleId}
+            onClick={close}
             className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 ring-1 ring-neutral-200 hover:ring-neutral-400"
           >
             {t('bookings.keep')}

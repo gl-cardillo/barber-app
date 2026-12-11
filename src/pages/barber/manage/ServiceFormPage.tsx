@@ -5,6 +5,7 @@ import { parsePrice, priceInput } from '../../../shared/money'
 import { useAllServices, useDeleteService, useSaveService, type Service } from '../../../shared/services'
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ErrorMessage } from '../../../components/ErrorMessage'
+import { useConfirm } from '../../../components/useConfirm'
 import { inputClass } from '../bookingForm'
 import { LoadingBlock } from '../../../components/LoadingBlock'
 
@@ -114,6 +115,7 @@ function ServiceForm({ service, nextSortOrder }: { service?: Service; nextSortOr
                 value={duration}
                 onChange={(event) => setDuration(event.target.value)}
                 aria-invalid={!durationValid}
+                aria-describedby={durationValid ? undefined : 'service-duration-error'}
                 className={inputClass}
               />
             </div>
@@ -133,7 +135,7 @@ function ServiceForm({ service, nextSortOrder }: { service?: Service; nextSortOr
               />
             </div>
           </div>
-          {!durationValid && <p className="text-sm text-red-700">{t('manage.durationInvalid')}</p>}
+          {!durationValid && <p id="service-duration-error" className="text-sm text-red-700">{t('manage.durationInvalid')}</p>}
           {priceCents === null && (
             <p id="service-price-error" className="text-sm text-red-700">
               {t('manage.priceInvalid')}
@@ -178,25 +180,28 @@ function DeleteService({ service }: { service: Service }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const remove = useDeleteService()
-  const [confirming, setConfirming] = useState(false)
+  const { confirming, open, close, triggerRef, firstRef, titleId } = useConfirm()
 
   return (
     <div className="mt-8 border-t border-neutral-200 pt-6">
       {!confirming ? (
         <button
           type="button"
-          onClick={() => setConfirming(true)}
+          ref={triggerRef}
+          onClick={open}
           className="text-sm font-medium text-red-700 underline underline-offset-2 hover:text-red-900"
         >
           {t('manage.deleteService')}
         </button>
       ) : (
         <div className="space-y-3 rounded-xl bg-white p-4 ring-1 ring-neutral-200">
-          <p className="text-sm text-neutral-700">{t('manage.deleteConfirm', { name: service.name })}</p>
+          <p id={titleId} className="text-sm text-neutral-700">{t('manage.deleteConfirm', { name: service.name })}</p>
           <div className="flex justify-end gap-2">
             <button
               type="button"
-              onClick={() => setConfirming(false)}
+              ref={firstRef}
+              aria-describedby={titleId}
+              onClick={close}
               className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 ring-1 ring-neutral-200 hover:ring-neutral-400"
             >
               {t('bookings.keep')}

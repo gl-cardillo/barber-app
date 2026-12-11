@@ -69,9 +69,10 @@ function OnboardingForm({ profile }: { profile: Profile }) {
               value={fullName}
               onChange={(event) => setFullName(event.target.value)}
               aria-invalid={nameError}
+              aria-describedby={nameError ? 'onboarding-name-error' : undefined}
               className={inputClass(nameError)}
             />
-            {nameError && <span className="mt-1 block text-sm text-red-700">{t('onboarding.nameInvalid')}</span>}
+            {nameError && <span id="onboarding-name-error" className="mt-1 block text-sm text-red-700">{t('onboarding.nameInvalid')}</span>}
           </label>
 
           <label className="block">
@@ -85,9 +86,10 @@ function OnboardingForm({ profile }: { profile: Profile }) {
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               aria-invalid={phoneError}
+              aria-describedby="onboarding-phone-hint"
               className={inputClass(phoneError)}
             />
-            <span className={`mt-1 block text-sm ${phoneError ? 'text-red-700' : 'text-neutral-600'}`}>
+            <span id="onboarding-phone-hint" className={`mt-1 block text-sm ${phoneError ? 'text-red-700' : 'text-neutral-600'}`}>
               {phoneError ? t('onboarding.phoneInvalid') : t('onboarding.phoneHint')}
             </span>
           </label>

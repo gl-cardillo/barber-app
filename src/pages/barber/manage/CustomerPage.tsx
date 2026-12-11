@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useCustomerBookings, type AgendaBooking } from '../../../shared/agenda'
@@ -10,6 +9,7 @@ import { useNow } from '../../../shared/useNow'
 import { BookingStepHeader } from '../../../components/BookingStepHeader'
 import { ContactCard } from '../../../components/ContactCard'
 import { ErrorMessage } from '../../../components/ErrorMessage'
+import { useConfirm } from '../../../components/useConfirm'
 import { statusStyles } from '../../../components/statusStyles'
 import { LoadingBlock } from '../../../components/LoadingBlock'
 
@@ -92,11 +92,11 @@ function BlockSection({ customer, timeZone }: { customer: CustomerDetail; timeZo
   const { t, i18n } = useTranslation()
   const locale = dateLocale(i18n.resolvedLanguage)
   const setBlocked = useSetCustomerBlocked()
-  const [confirming, setConfirming] = useState(false)
+  const { confirming, open, close, triggerRef, firstRef, titleId } = useConfirm()
   const blocked = !!customer.blocked_at
 
   const toggle = (next: boolean) =>
-    setBlocked.mutate({ customerId: customer.id, blocked: next }, { onSuccess: () => setConfirming(false) })
+    setBlocked.mutate({ customerId: customer.id, blocked: next }, { onSuccess: close })
 
   return (
     <section
@@ -120,11 +120,13 @@ function BlockSection({ customer, timeZone }: { customer: CustomerDetail; timeZo
         </>
       ) : confirming ? (
         <>
-          <p className="mt-1 text-sm text-neutral-700">{t('customers.blockConfirm')}</p>
+          <p id={titleId} className="mt-1 text-sm text-neutral-700">{t('customers.blockConfirm')}</p>
           <div className="mt-3 flex justify-end gap-2">
             <button
               type="button"
-              onClick={() => setConfirming(false)}
+              ref={firstRef}
+              aria-describedby={titleId}
+              onClick={close}
               className="rounded-lg bg-white px-3 py-1.5 text-sm font-medium text-neutral-900 ring-1 ring-neutral-200 hover:ring-neutral-400"
             >
               {t('bookings.keep')}
@@ -144,7 +146,8 @@ function BlockSection({ customer, timeZone }: { customer: CustomerDetail; timeZo
           <p className="mt-1 text-sm text-neutral-700">{t('customers.allowedText')}</p>
           <button
             type="button"
-            onClick={() => setConfirming(true)}
+            ref={triggerRef}
+            onClick={open}
             className="mt-3 text-sm font-medium text-red-700 underline underline-offset-2 hover:text-red-900"
           >
             {t('customers.block')}
