@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import type { Tables, TablesUpdate } from './database.types'
 import { useSession } from './auth'
-import { useSupabase } from './supabase'
+import { useSupabase, type Client } from './supabase'
 
 export type Profile = Tables<'profiles'>
 export type ProfileUpdate = Pick<
@@ -15,25 +15,21 @@ export const isProfileComplete = (profile: Profile) => !!profile.phone?.trim()
 
 export const profileKey = (userId: string | undefined) => ['profile', userId] as const
 
-export function useProfile() {
-  const supabase = useSupabase()
-  const { session } = useSession()
-  const userId = session?.user.id
-
-  return useQuery({
+export const profileQuery = (supabase: Client, userId: string | undefined) =>
+  queryOptions({
     queryKey: profileKey(userId),
     enabled: !!userId,
     queryFn: async () => {
       if (!userId) throw new Error('NOT_AUTHENTICATED')
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .single()
+      const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).single()
       if (error) throw error
       return data
     },
   })
+
+export function useProfile() {
+  const userId = useSession().session?.user.id
+  return useQuery(profileQuery(useSupabase(), userId))
 }
 
 export function useUpdateProfile() {

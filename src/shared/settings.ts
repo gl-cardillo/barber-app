@@ -1,16 +1,14 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Tables, TablesUpdate } from './database.types'
 import { slotsKey } from './slots'
-import { useSupabase } from './supabase'
+import { useSupabase, type Client } from './supabase'
 
 export type ShopSettings = Tables<'settings'>
 
 export const settingsKey = ['settings'] as const
 
-export function useShopSettings() {
-  const supabase = useSupabase()
-
-  return useQuery({
+export const settingsQuery = (supabase: Client) =>
+  queryOptions({
     queryKey: settingsKey,
     staleTime: 5 * 60_000,
     queryFn: async () => {
@@ -19,6 +17,9 @@ export function useShopSettings() {
       return data
     },
   })
+
+export function useShopSettings() {
+  return useQuery(settingsQuery(useSupabase()))
 }
 
 export function useUpdateSettings() {
