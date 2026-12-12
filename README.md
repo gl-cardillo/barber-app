@@ -14,7 +14,9 @@ Built with Vite, React, TypeScript, Tailwind CSS, TanStack Query and Supabase (P
 
 The database tests clear bookings, hours and settings inside a transaction they roll back, so run them only against the local stack, never with `--remote`.
 
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, unit tests and build, and in a second job applies every migration to a fresh database and runs the database tests, on each push to `main` and each pull request. It needs no secrets.
+`npm run test:e2e` runs the browser tests (Playwright, `e2e/`) on a phone-sized Chromium: booking and cancelling as a customer, the barber agenda, a walk-in with a cancel reason, and a 320px layout check. It reloads the demo data into the local stack first (bookings are wiped), then starts `npm run dev:demo` on port 5199 if it isn't already running. The first time, run `npx playwright install chromium`. Each test signs in as a new anonymous demo user and the local stack allows 30 of those per hour, so back-to-back runs can hit that limit.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, unit tests and build; a second job applies every migration to a fresh database and runs the database tests; a third starts the local stack with the demo data and runs the browser tests, keeping the Playwright report when they fail. It runs on each push to `main` and each pull request and needs no secrets.
 
 ## Supabase setup
 
